@@ -295,7 +295,8 @@ _REGEXES: list[tuple[
     ("account_number", re.compile(
         r"\b(?:CH|LI)\d{2}(?:[\s\-]?\d){5}(?:[\s\-]?[0-9A-Z]){12}\b"
     ), _iban_ch_ok, None, "iban_ch"),
-    ("account_number", re.compile(r"\b756\.\d{4}\.\d{4}\.\d{2}\b"), _ahv_ok, None, "ahv"),
+    # Dots are the official format; dashes and spaces occur in typed messages.
+    ("account_number", re.compile(r"\b756[.\- ]\d{4}[.\- ]\d{4}[.\- ]\d{2}\b"), _ahv_ok, None, "ahv"),
     ("account_number", re.compile(r"\b756\d{10}\b"), _ahv_ok, None, "ahv"),
     ("account_number", re.compile(r"(?<![\w\-./])\d{2}-\d{1,6}-\d(?![\w\-]|[./]\d)"),
      _postal_account_ok, _postal_account_without_context, "postal_account"),

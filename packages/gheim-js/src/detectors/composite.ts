@@ -171,7 +171,8 @@ const REGEXES: RegexEntry[] = [
   },
   {
     label: "account_number",
-    pattern: /\b756\.\d{4}\.\d{4}\.\d{2}\b/g,
+    // Dots are the official format; dashes and spaces occur in typed messages.
+    pattern: /\b756[.\- ]\d{4}[.\- ]\d{4}[.\- ]\d{2}\b/g,
     validator: ahvOk,
   },
   {

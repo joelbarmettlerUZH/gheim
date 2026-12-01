@@ -193,7 +193,7 @@ over `CalibratedDetector`, or over `RemoteDetector` when `GHEIM_API_KEY` is set
 layer). Use `CalibratedDetector()` directly for the model alone.
 
 Checksum-validated identifiers: CH/LI IBAN (mod 97, letters allowed in the
-account part), AHV (EAN-13 with the 756 prefix, dotted or as 13 bare digits),
+account part), AHV (EAN-13 with the 756 prefix; dots, dashes, spaces or 13 bare digits),
 Swiss postal accounts `PP-NNNNNN-C` (modulo 10 recursive; short forms such as
 `80-2-2` only after an account word like PC, CCP, Postkonto, compte, conto),
 VAT-CHE (mod 11) and card numbers (Luhn). Amounts (`CHF 12'500`), law articles

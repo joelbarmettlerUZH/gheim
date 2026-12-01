@@ -638,6 +638,32 @@
    ]
   },
   {
+   "name": "ahv_dashes_spaces",
+   "note": "finding 5: AHV typed with dashes or spaces",
+   "text": "Mini AHV-Nr. isch 756-8002-1143-52, die vo mire Frau 756 9217 0034 55.",
+   "expect": [
+    {
+     "label": "account_number",
+     "text": "756-8002-1143-52"
+    },
+    {
+     "label": "account_number",
+     "text": "756 9217 0034 55"
+    }
+   ]
+  },
+  {
+   "name": "postal_account_resident",
+   "note": "finding 5: postal account in a resident question",
+   "text": "Mein Postkonto ist 85-123456-7, kann die Gemeinde dorthin zahlen?",
+   "expect": [
+    {
+     "label": "account_number",
+     "text": "85-123456-7"
+    }
+   ]
+  },
+  {
    "name": "ahv_bad_check",
    "note": "a wrong check digit is not an AHV number",
    "text": "AHV 7561234567890",
