@@ -129,7 +129,11 @@ def build_detector(detector: Detector | str | None = None, **knobs: Any) -> Dete
         # Same choice as gheim.default_detector(), but with the knobs applied.
         import os
 
-        kind = "remote" if given.get("api_key") or os.getenv("GHEIM_API_KEY") else "composite"
+        # A key means the composite over a remote model (the regex front-end
+        # stays on; gheim-server runs the model only).
+        kind = "composite"
+        if given.get("api_key") or os.getenv("GHEIM_API_KEY"):
+            given.setdefault("model_detector", "remote")
     if kind not in _KINDS:
         raise ValueError(
             f"unknown detector {detector!r}; expected one of {', '.join(_KINDS)} or 'module:factory'"

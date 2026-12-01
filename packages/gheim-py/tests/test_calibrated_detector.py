@@ -30,12 +30,14 @@ def test_default_detector_is_composite_over_calibrated_when_no_api_key(monkeypat
     assert isinstance(det.model, CalibratedDetector)
 
 
-def test_default_detector_uses_remote_when_api_key_set(monkeypatch):
-    """If GHEIM_API_KEY is set, default_detector() picks RemoteDetector."""
-    from gheim import RemoteDetector
+def test_default_detector_is_composite_over_remote_when_api_key_set(monkeypatch):
+    """If GHEIM_API_KEY is set, default_detector() wraps a RemoteDetector in the
+    composite, so checksum-validated identifiers are found with a server too."""
+    from gheim import CompositeDetector, RemoteDetector
     monkeypatch.setenv("GHEIM_API_KEY", "test-key")
     det = default_detector()
-    assert isinstance(det, RemoteDetector)
+    assert isinstance(det, CompositeDetector)
+    assert isinstance(det.model, RemoteDetector)
 
 
 def test_calibrated_default_o_bias_is_0_5():

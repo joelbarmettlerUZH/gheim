@@ -16,8 +16,13 @@ __all__ = [
 
 
 def default_detector() -> Detector:
-    """Pick a reasonable default: remote if a key is configured, else the
-    composite detector (checksum regex front-end + calibrated local model).
+    """Pick a reasonable default: the composite detector (checksum regex
+    front-end) over a remote model if ``GHEIM_API_KEY`` is set, else over the
+    calibrated local model.
+
+    gheim-server runs the model only, so before 0.1.14 a configured key gave a
+    bare ``RemoteDetector`` without the checksum-validated identifiers (AHV,
+    IBAN, postal account, VAT, cards, phones) and without name propagation.
 
     The calibrated model alone (``o_bias=0.5``) is Pareto-clean on the
     current gheim-ch-560m: +0.27pp test char-F1 with no probe cost
@@ -30,5 +35,5 @@ def default_detector() -> Detector:
     import os
 
     if os.getenv("GHEIM_API_KEY"):
-        return RemoteDetector()
+        return CompositeDetector(model=RemoteDetector())
     return CompositeDetector(model=CalibratedDetector())

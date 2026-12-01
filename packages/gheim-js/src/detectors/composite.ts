@@ -53,8 +53,10 @@ function luhnOk(s: string): boolean {
 
 /** ISO 13616 mod-97-10 check on Swiss IBAN (CH + 19 digits). */
 function ibanChOk(raw: string): boolean {
+  // Swiss or Liechtenstein IBAN: CH/LI, 2 check digits, a 5-digit bank code and
+  // a 12-character account part that may hold capital letters. Mirrors gheim-py.
   const s = raw.replace(/[\s-]/g, "");
-  if (s.length !== 21 || !s.startsWith("CH") || !/^\d+$/.test(s.slice(2))) {
+  if (s.length !== 21 || !/^(?:CH|LI)\d{7}[0-9A-Z]{12}$/.test(s)) {
     return false;
   }
   // Move country+check to end, convert letters to digits, mod 97.
@@ -89,6 +91,32 @@ function ahvOk(s: string): boolean {
 }
 
 /** ISO 7064 mod-11-10 check on Swiss VAT (CHE-XXX.XXX.XXX[ MWST/TVA/IVA]). */
+/** Modulo 10 recursive (the Swiss payment-slip check digit). */
+const MOD10_RECURSIVE = [0, 9, 4, 6, 8, 2, 7, 1, 3, 5];
+
+/** Check digit of a Swiss postal account number `PP-NNNNNN-C`: the 2-digit
+ *  prefix and the account number zero-padded to 6 digits through modulo 10
+ *  recursive. Mirrors gheim-py's `_postal_account_ok`. */
+function postalAccountOk(s: string): boolean {
+  const m = /^(\d{2})-(\d{1,6})-(\d)$/.exec(s);
+  if (!m || Number(m[2]) === 0) return false;
+  let carry = 0;
+  for (const ch of m[1]! + m[2]!.padStart(6, "0")) {
+    carry = MOD10_RECURSIVE[(carry + Number(ch)) % 10]!;
+  }
+  return (10 - carry) % 10 === Number(m[3]);
+}
+
+const POSTAL_CONTEXT = /(?:\bPC\b|\bCCP\b|post(?:konto|check|fin)|konto|compte|conto|account)[^\n]{0,25}$/i;
+
+/** Reject a short postal-account match (fewer than six account digits, which
+ *  pass the check digit by chance one time in ten) unless an account word
+ *  precedes it. A full `PP-NNNNNN-C` is kept on its own. */
+function postalAccountWithoutContext(text: string, start: number, end: number): boolean {
+  if (end - start === 11) return false;
+  return !POSTAL_CONTEXT.test(text.slice(Math.max(0, start - 40), start));
+}
+
 function vatCheOk(s: string): boolean {
   const digits: number[] = [];
   for (const c of s) {
@@ -113,6 +141,8 @@ type RegexEntry = {
   label: string;
   pattern: RegExp;
   validator?: (match: string) => boolean;
+  /** `(text, start, end) => true` rejects the match from its surroundings. */
+  reject?: (text: string, start: number, end: number) => boolean;
 };
 
 const REGEXES: RegexEntry[] = [
@@ -136,7 +166,7 @@ const REGEXES: RegexEntry[] = [
   },
   {
     label: "account_number",
-    pattern: /\bCH\d{2}(?:[\s-]?\d){17}\b/g,
+    pattern: /\b(?:CH|LI)\d{2}(?:[\s-]?\d){5}(?:[\s-]?[0-9A-Z]){12}\b/g,
     validator: ibanChOk,
   },
   {
@@ -148,6 +178,12 @@ const REGEXES: RegexEntry[] = [
     label: "account_number",
     pattern: /\b756\d{10}\b/g,
     validator: ahvOk,
+  },
+  {
+    label: "account_number",
+    pattern: /(?<![\w\-./])\d{2}-\d{1,6}-\d(?![\w-]|[./]\d)/g,
+    validator: postalAccountOk,
+    reject: postalAccountWithoutContext,
   },
   {
     label: "account_number",
@@ -190,7 +226,7 @@ function trimUrl(text: string, start: number, end: number): [number, number] {
  *  greedy-by-start, longer-on-tie. */
 function findRegexSpans(text: string): Span[] {
   const candidates: Span[] = [];
-  for (const { label, pattern, validator } of REGEXES) {
+  for (const { label, pattern, validator, reject } of REGEXES) {
     // Reset lastIndex (regex objects are stateful across .exec calls).
     pattern.lastIndex = 0;
     let m: RegExpExecArray | null;
@@ -201,6 +237,7 @@ function findRegexSpans(text: string): Span[] {
       const value = text.slice(start, end);
       if (!value.trim()) continue;
       if (validator && !validator(value)) continue;
+      if (reject?.(text, start, end)) continue;
       candidates.push({
         start,
         end,

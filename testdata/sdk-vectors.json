@@ -613,5 +613,135 @@
     ]
    ]
   }
+ ],
+ "structured": [
+  {
+   "name": "ahv_bare_digits",
+   "note": "finding 5: AHV as 13 bare digits, EAN-13 check digit",
+   "text": "Meine AHV-Nummer ist 7561234567897, bitte notieren.",
+   "expect": [
+    {
+     "label": "account_number",
+     "text": "7561234567897"
+    }
+   ]
+  },
+  {
+   "name": "ahv_dotted",
+   "note": "AHV with dots",
+   "text": "AHV 756.1234.5678.97",
+   "expect": [
+    {
+     "label": "account_number",
+     "text": "756.1234.5678.97"
+    }
+   ]
+  },
+  {
+   "name": "ahv_bad_check",
+   "note": "a wrong check digit is not an AHV number",
+   "text": "AHV 7561234567890",
+   "expect": []
+  },
+  {
+   "name": "iban_ch",
+   "note": "CH IBAN with spaces",
+   "text": "IBAN CH93 0076 2011 6238 5295 7 danke",
+   "expect": [
+    {
+     "label": "account_number",
+     "text": "CH93 0076 2011 6238 5295 7"
+    }
+   ]
+  },
+  {
+   "name": "iban_li",
+   "note": "finding 5: Liechtenstein IBAN",
+   "text": "Konto LI21 0881 0000 2324 013A A bei der Bank",
+   "expect": [
+    {
+     "label": "account_number",
+     "text": "LI21 0881 0000 2324 013A A"
+    }
+   ]
+  },
+  {
+   "name": "iban_bad_check",
+   "note": "a wrong IBAN check digit is not an IBAN",
+   "text": "IBAN CH94 0076 2011 6238 5295 7",
+   "expect": []
+  },
+  {
+   "name": "postal_account_full",
+   "note": "finding 5: postal account PP-NNNNNN-C with a valid check digit",
+   "text": "Einzahlung auf PC 12-345678-6 bis Ende Monat.",
+   "expect": [
+    {
+     "label": "account_number",
+     "text": "12-345678-6"
+    }
+   ]
+  },
+  {
+   "name": "postal_account_short_with_context",
+   "note": "short postal account after an account word",
+   "text": "Spenden an Postkonto 80-2-2, merci.",
+   "expect": [
+    {
+     "label": "account_number",
+     "text": "80-2-2"
+    }
+   ]
+  },
+  {
+   "name": "postal_account_short_no_context",
+   "note": "short form without an account word is not taken (one in ten passes by chance)",
+   "text": "Siehe Seiten 80-2-2 im Anhang.",
+   "expect": []
+  },
+  {
+   "name": "postal_account_bad_check",
+   "note": "a wrong check digit is not a postal account",
+   "text": "PC-Konto 12-345678-9",
+   "expect": []
+  },
+  {
+   "name": "amount_francs",
+   "note": "no false positive on amounts",
+   "text": "Die Miete beträgt 3000 Franken, die Kaution CHF 12'500.- und 1'250.50 Fr.",
+   "expect": []
+  },
+  {
+   "name": "law_articles",
+   "note": "no false positive on law article numbers",
+   "text": "Gemäss Art. 336c Abs. 1 lit. c OR und BGE 145 III 123 sowie SR 210.",
+   "expect": []
+  },
+  {
+   "name": "dates_not_accounts",
+   "note": "dates are dates, never account numbers",
+   "text": "Termin am 12-03-2024, Frist 2024-03-12, Stichtag 31.12.2025.",
+   "expect": [
+    {
+     "label": "private_date",
+     "text": "2024-03-12"
+    },
+    {
+     "label": "private_date",
+     "text": "31.12.2025"
+    }
+   ]
+  },
+  {
+   "name": "phone_inside_digits",
+   "note": "the phone pattern needs a word boundary before a leading 0",
+   "text": "Referenz 10791234567 und Tel. 079 123 45 67",
+   "expect": [
+    {
+     "label": "private_phone",
+     "text": "079 123 45 67"
+    }
+   ]
+  }
  ]
 }
