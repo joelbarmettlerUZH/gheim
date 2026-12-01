@@ -85,7 +85,7 @@ introducing a full LLM proxy.
 ## Health
 
 ```
-GET /health   → { "status": "ok", "version": "0.1.0" }
+GET /health   → { "status": "ok", "version": "0.1.3" }
 ```
 
 ## Point the client at it

@@ -173,8 +173,8 @@ det = LocalDetector(device="auto", dtype=torch.bfloat16)
 # Remote inference against your own gheim-server or api.gheim.ch.
 det = RemoteDetector(base_url="http://your-host:8080", api_key="...")
 
-# default_detector() picks remote if GHEIM_API_KEY is set, else the composite
-# detector (checksum regex + calibrated local model, see below).
+# default_detector() returns the composite detector (checksum regex, see below)
+# over a RemoteDetector if GHEIM_API_KEY is set, else over the calibrated local model.
 det = default_detector()
 ```
 
@@ -187,9 +187,17 @@ detector. The composite detector applies regex first, masks matched
 spans, then runs the model on the remainder. This pushes effective
 recall on `account_number`, `private_phone`, and `private_url` close
 to 1.0 with high precision; the underlying ML model handles person
-names, addresses, and dates. `default_detector()` returns this composite
-(over `CalibratedDetector`) unless `GHEIM_API_KEY` is set; use
-`CalibratedDetector()` directly for the model alone.
+names, addresses, and dates. `default_detector()` returns this composite,
+over `CalibratedDetector`, or over `RemoteDetector` when `GHEIM_API_KEY` is set
+(since 0.1.14; before, a key gave a bare `RemoteDetector` without the regex
+layer). Use `CalibratedDetector()` directly for the model alone.
+
+Checksum-validated identifiers: CH/LI IBAN (mod 97, letters allowed in the
+account part), AHV (EAN-13 with the 756 prefix, dotted or as 13 bare digits),
+Swiss postal accounts `PP-NNNNNN-C` (modulo 10 recursive; short forms such as
+`80-2-2` only after an account word like PC, CCP, Postkonto, compte, conto),
+VAT-CHE (mod 11) and card numbers (Luhn). Amounts (`CHF 12'500`), law articles
+and dates do not match.
 
 ### Long inputs
 
@@ -202,6 +210,15 @@ at about 40 extra false positives; with it, the gain was small and the false
 positives remained. The default stays at 510; lower it only after measuring on
 your own documents.
 
+Long texts can also be cut into sentence-aligned windows of at most N
+characters before the token limit applies: `window_chars=600` on `LocalDetector` / `CalibratedDetector`
+(`GHEIM_WINDOW_CHARS` on gheim-server; 150 characters of overlap; spans merged
+across window borders; numbering still runs once over the whole text). An
+external evaluation of entity-dense 6,000-character letters missed 18-24 % of
+the details with 510-token windows and 11-14 % with 600-character sentence
+pieces, but synthetic letters re-run against gheim-server 0.1.2 showed no
+difference, so it is opt-in.
+
 ### Repeated names
 
 A token classifier often tags a name once and skips a later occurrence of the
@@ -212,6 +229,26 @@ replaces shorter model fragments it contains (`Käthi` inside `Zbinden Käthi`).
 `propagate_surnames=True` also propagates the individual capitalised parts of
 each detected name, honorifics such as "Frau" excluded: higher recall, more
 false positives. `propagate_names=False` turns it off.
+
+### Repeated entities, split spans
+
+`Session` itself (every detector, remote included) masks every other
+occurrence of a string it has masked, in the same text or earlier in the
+session, with the same placeholder: whole words only, case-insensitive for
+strings of 3 or more characters (exact case below that), never inside a longer
+detected span; an occurrence containing a shorter detected fragment replaces
+it (`SIMONE GERBER` over `SIMONE`). This only ever masks more. Before
+numbering, same-label spans that overlap, or are separated by at most 2
+characters of whitespace or `- . / ( ) + '` (a comma too, for addresses), are
+merged into one entity, so `079 123 45` + `67` is one `<PHONE_1>`; a trailing
+full stop or comma is trimmed from phone, email, URL and account spans.
+Coalesced repeats restore to the first-seen spelling.
+
+### Offsets
+
+Span offsets are string indices in the SDK's own language
+(code points in Python). gheim-server sends code
+points; `RemoteDetector` uses them unchanged.
 
 ### Whole words
 
@@ -378,7 +415,9 @@ load classes from a file next to `config.yaml`. Put a one-line
 use `guardrail: gheim_guardrail.GheimGuardrail`.
 
 Every detector knob is available in YAML, under `litellm_params`. The default
-is the composite detector (checksum regexes + `gheim-ch-560m`), as in Python:
+is the composite detector (checksum regexes + `gheim-ch-560m`), as in Python;
+with no `detector` set, an `api_key` (or `GHEIM_API_KEY`) makes it the composite
+over `model_detector: remote` (before 0.1.14: a bare `remote`):
 
 ```yaml
     litellm_params:
