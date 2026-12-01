@@ -144,7 +144,7 @@ const labelDisplay: Record<string, string> = {
     >
       <p class="kicker mb-3">Model not loaded</p>
       <p class="font-serif text-xl mb-2">
-        First run downloads ~280 MB from Hugging Face
+        First run downloads ~560 MB (int8) from Hugging Face, ~1.1 GB (fp16) with WebGPU
       </p>
       <p class="text-ink-soft text-sm mb-6">
         Cached in IndexedDB after that. Roughly 30–60 s on broadband.

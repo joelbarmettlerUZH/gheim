@@ -61,11 +61,21 @@ describe("Session.applySpans", () => {
     expect(out).toBe("<PERSON_1><EMAIL_1>");
   });
 
-  test("skips overlap", () => {
+  test("merges overlapping spans of one label (the tail is not leaked)", () => {
     const s = new Session();
     const out = s.applySpans("abcdef", [
       span("private_person", 0, 4, "abcd"),
       span("private_person", 2, 6, "cdef"),
+    ]);
+    expect(out).toBe("<PERSON_1>");
+    expect(s.mapping).toEqual({ "<PERSON_1>": "abcdef" });
+  });
+
+  test("keeps the first of two overlapping spans of different labels", () => {
+    const s = new Session();
+    const out = s.applySpans("abcdef", [
+      span("private_person", 0, 4, "abcd"),
+      span("private_address", 2, 6, "cdef"),
     ]);
     expect(out).toBe("<PERSON_1>ef");
   });

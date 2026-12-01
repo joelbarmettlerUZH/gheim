@@ -26,8 +26,9 @@
  * `defaultDetector()` returns this with oBias=0.5, so users get the
  * better behavior automatically.
  */
-import { snapToWords } from "./base.ts";
+import { locateSurface, snapToWords } from "./base.ts";
 import type { Detector, Span } from "./base.ts";
+import { DEFAULT_WINDOW_OVERLAP_CHARS, planWindows } from "./windows.ts";
 import type { LocalDetectorLoadEvent } from "./local.ts";
 
 const DEFAULT_MODEL = "joelbarmettler/gheim-ch-560m";
@@ -59,6 +60,12 @@ export interface CalibratedDetectorOptions {
   chunkOverlapTokens?: number;
   /** Strip leading/trailing whitespace from each emitted span. Default true. */
   trimWhitespace?: boolean;
+  /** Opt-in sentence-aligned character windows (see
+   *  {@link LocalDetectorOptions.windowChars}). `0`, the default, keeps the
+   *  fixed 1,500-character windows. */
+  windowChars?: number;
+  /** Overlap between consecutive character windows (default 150). */
+  windowOverlapChars?: number;
   /** Optional progress callback during model load (mirrors LocalDetector). */
   onProgress?: (event: LocalDetectorLoadEvent) => void;
 }
@@ -114,6 +121,8 @@ export class CalibratedDetector implements Detector {
   readonly chunkTokens: number;
   readonly chunkOverlapTokens: number;
   readonly trimWhitespace: boolean;
+  readonly windowChars: number;
+  readonly windowOverlapChars: number;
   /** Backend actually used after `load()` resolves; `null` before. */
   actualDevice: string | null = null;
   /** Dtype actually used after `load()` resolves; `null` before. Differs
@@ -134,6 +143,8 @@ export class CalibratedDetector implements Detector {
     this.chunkTokens = opts.chunkTokens ?? DEFAULT_CHUNK_TOKENS;
     this.chunkOverlapTokens = opts.chunkOverlapTokens ?? DEFAULT_OVERLAP_TOKENS;
     this.trimWhitespace = opts.trimWhitespace ?? true;
+    this.windowChars = opts.windowChars ?? 0;
+    this.windowOverlapChars = opts.windowOverlapChars ?? DEFAULT_WINDOW_OVERLAP_CHARS;
     this._onProgress = opts.onProgress;
     if (this.chunkOverlapTokens >= this.chunkTokens) {
       throw new Error(
@@ -208,26 +219,20 @@ export class CalibratedDetector implements Detector {
   }
 
   private async _detectChunked(text: string): Promise<Span[]> {
-    // transformers.js's tokenizer doesn't return offset_mapping, so we
-    // can't slice token-windows precisely. Fall back to char-window
-    // chunking with overlap (mirrors LocalDetector's character path).
-    if (text.length <= 1500) {
-      return await this._detectWindow(text, 0);
-    }
-    const stride = 1500 - 200; // ~chunkTokens × ~3 chars/tok with overlap
+    const windows: Array<[number, number]> =
+      this.windowChars > 0
+        ? planWindows(text, this.windowChars, this.windowOverlapChars)
+        : legacyWindows(text);
+    if (windows.length === 1) return await this._detectWindow(text, 0);
     const seen = new Set<string>();
     const out: Span[] = [];
-    for (let s = 0; s < text.length; s += stride) {
-      const e = Math.min(s + 1500, text.length);
-      const sub = text.slice(s, e);
-      const subSpans = await this._detectWindow(sub, s);
-      for (const sp of subSpans) {
+    for (const [s, e] of windows) {
+      for (const sp of await this._detectWindow(text.slice(s, e), s)) {
         const key = `${sp.start}|${sp.end}|${sp.label}`;
         if (seen.has(key)) continue;
         seen.add(key);
         out.push(sp);
       }
-      if (e >= text.length) break;
     }
     out.sort((a, b) => a.start - b.start || a.end - b.end);
     return out;
@@ -303,10 +308,10 @@ export class CalibratedDetector implements Detector {
       const cat = groupCat;
       groupCat = null;
       if (!surface) return;
-      const idx = text.indexOf(surface, cursor);
-      if (idx === -1) return;
-      let s = idx;
-      let e = idx + surface.length;
+      const found = locateSurface(text, surface, cursor);
+      if (!found) return;
+      let s = found.start;
+      let e = found.end;
       cursor = e;
       if (this.trimWhitespace) [s, e] = trimSpan(text, s, e);
       if (s >= e) return;
@@ -372,6 +377,18 @@ async function loadTransformersJs(): Promise<TransformersJsModule> {
         "Install with: bun add @huggingface/transformers",
     );
   }
+}
+
+/** The fixed 1,500-character windows (200 overlap), the default plan. */
+function legacyWindows(text: string): Array<[number, number]> {
+  if (text.length <= 1500) return [[0, text.length]];
+  const out: Array<[number, number]> = [];
+  for (let s = 0; s < text.length; s += 1300) {
+    const e = Math.min(s + 1500, text.length);
+    out.push([s, e]);
+    if (e >= text.length) break;
+  }
+  return out;
 }
 
 /** Read a flat input_ids array from a [batch=1, seq] tensor. */

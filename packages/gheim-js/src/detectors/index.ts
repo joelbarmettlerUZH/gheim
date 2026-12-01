@@ -17,9 +17,11 @@ import { CalibratedDetector } from "./calibrated.ts";
 import { CompositeDetector } from "./composite.ts";
 import { RemoteDetector } from "./remote.ts";
 
-/** Pick a reasonable default: remote when `GHEIM_API_KEY` is set in env,
- *  else the composite detector (checksum regex front-end + calibrated local
- *  model).
+/** Pick a reasonable default: the composite detector (checksum regex
+ *  front-end) over a remote model when `GHEIM_API_KEY` is set in env, else
+ *  over the calibrated local model. Before 0.1.12 a key gave a bare
+ *  `RemoteDetector`, without the checksum-validated identifiers and name
+ *  propagation (gheim-server runs the model only).
  *
  *  The calibrated model alone (`oBias=0.5`) is Pareto-clean on
  *  gheim-ch-560m: +0.27pp test char-F1 with no probe cost (91.5% perfect at
@@ -30,7 +32,7 @@ import { RemoteDetector } from "./remote.ts";
 export function defaultDetector(): Detector {
   const hasKey =
     typeof process !== "undefined" && Boolean(process.env?.GHEIM_API_KEY);
-  return hasKey
-    ? new RemoteDetector()
-    : new CompositeDetector({ model: new CalibratedDetector() });
+  return new CompositeDetector({
+    model: hasKey ? new RemoteDetector() : new CalibratedDetector(),
+  });
 }

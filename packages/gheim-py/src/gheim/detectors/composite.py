@@ -73,9 +73,16 @@ def _luhn_ok(s: str) -> bool:
 
 
 def _iban_ch_ok(s: str) -> bool:
-    """ISO 13616 mod-97-10 check on Swiss IBAN (CH + 19 digits including check)."""
-    s = s.replace(" ", "").replace("-", "")
-    if not (len(s) == 21 and s.startswith("CH") and s[2:].isdigit()):
+    """ISO 13616 mod-97-10 check on a Swiss or Liechtenstein IBAN.
+
+    21 characters: ``CH``/``LI``, 2 check digits, a 5-digit bank code and a
+    12-character account part, which may hold capital letters.
+    """
+    s = re.sub(r"[\s\-]", "", s)
+    if not (
+        len(s) == 21 and s[:2] in ("CH", "LI") and s[2:9].isdigit()
+        and re.fullmatch(r"[0-9A-Z]{12}", s[9:])
+    ):
         return False
     rearranged = s[4:] + s[0:4]
     numeric = "".join(str(ord(c) - 55) if c.isalpha() else c for c in rearranged)
@@ -92,6 +99,45 @@ def _ahv_ok(s: str) -> bool:
     total = sum(d * w for d, w in zip(body, weights, strict=True))
     check = (10 - (total % 10)) % 10
     return digits[12] == check
+
+
+# Modulo 10 recursive (the Swiss payment-slip check digit, used for postal
+# account numbers).
+_MOD10_RECURSIVE = (0, 9, 4, 6, 8, 2, 7, 1, 3, 5)
+
+
+def _postal_account_ok(s: str) -> bool:
+    """Check digit of a Swiss postal account number ``PP-NNNNNN-C``.
+
+    The 2-digit prefix and the account number zero-padded to 6 digits are run
+    through modulo 10 recursive; ``C`` must equal the result.
+    """
+    m = re.fullmatch(r"(\d{2})-(\d{1,6})-(\d)", s)
+    if m is None or int(m[2]) == 0:
+        return False
+    carry = 0
+    for ch in m[1] + m[2].zfill(6):
+        carry = _MOD10_RECURSIVE[(carry + int(ch)) % 10]
+    return (10 - carry) % 10 == int(m[3])
+
+
+_POSTAL_CONTEXT_RE = re.compile(
+    r"(?:\bPC\b|\bCCP\b|post(?:konto|check|fin)|konto|compte|conto|account)[^\n]{0,25}$",
+    re.IGNORECASE,
+)
+
+
+def _postal_account_without_context(text: str, start: int, end: int) -> bool:
+    """Reject a short postal-account-shaped match without an account word before it.
+
+    A full ``PP-NNNNNN-C`` passing the check digit is kept on its own; with
+    fewer than six account digits (``80-2-2``) a number range or reference
+    passes the check digit by chance one time in ten, so an account word
+    (PC, CCP, Postkonto, Konto, compte, conto, account) must precede it.
+    """
+    if len(text[start:end]) == 11:
+        return False
+    return _POSTAL_CONTEXT_RE.search(text[max(0, start - 40):start]) is None
 
 
 def _vat_che_ok(s: str) -> bool:
@@ -246,9 +292,14 @@ _REGEXES: list[tuple[
     ("private_phone", re.compile(
         r"(?:\+41|0041|\b0)\s?(?:\(0\)\s?)?\d{2}[\s\-/.]?\d{3}[\s\-/.]?\d{2}[\s\-/.]?\d{2}\b"
     ), None, _is_implausible_swiss_phone, "swiss_phone"),
-    ("account_number", re.compile(r"\bCH\d{2}(?:[\s\-]?\d){17}\b"), _iban_ch_ok, None, "iban_ch"),
-    ("account_number", re.compile(r"\b756\.\d{4}\.\d{4}\.\d{2}\b"), _ahv_ok, None, "ahv"),
+    ("account_number", re.compile(
+        r"\b(?:CH|LI)\d{2}(?:[\s\-]?\d){5}(?:[\s\-]?[0-9A-Z]){12}\b"
+    ), _iban_ch_ok, None, "iban_ch"),
+    # Dots are the official format; dashes and spaces occur in typed messages.
+    ("account_number", re.compile(r"\b756[.\- ]\d{4}[.\- ]\d{4}[.\- ]\d{2}\b"), _ahv_ok, None, "ahv"),
     ("account_number", re.compile(r"\b756\d{10}\b"), _ahv_ok, None, "ahv"),
+    ("account_number", re.compile(r"(?<![\w\-./])\d{2}-\d{1,6}-\d(?![\w\-]|[./]\d)"),
+     _postal_account_ok, _postal_account_without_context, "postal_account"),
     ("account_number", re.compile(
         r"\bCHE-\d{3}\.\d{3}\.\d{3}(?:\s+(?:MWST|TVA|IVA))?\b"
     ), _vat_che_ok, None, "vat_che"),

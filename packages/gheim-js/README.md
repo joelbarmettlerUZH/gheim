@@ -202,8 +202,8 @@ const remote = new RemoteDetector({
   apiKey: "...",
 });
 
-// Picks remote when GHEIM_API_KEY is set in the environment, else the composite
-// detector (checksum regex + calibrated local model, see below).
+// The composite detector (checksum regex, see below) over a RemoteDetector when
+// GHEIM_API_KEY is set in the environment, else over the calibrated local model.
 const auto = defaultDetector();
 ```
 
@@ -232,8 +232,16 @@ dist/types/**/*.d.ts
 For categories where structure is verifiable by checksum (CH-IBAN, AHV,
 VAT-CHE, credit cards, common token formats) the `CompositeDetector` applies a
 regex catalogue first, masks the matched spans, then runs the model on the
-remainder. `defaultDetector()` returns it (over `CalibratedDetector`) unless
-`GHEIM_API_KEY` is set; use `new CalibratedDetector()` for the model alone.
+remainder. `defaultDetector()` returns it, over `CalibratedDetector`, or over
+`RemoteDetector` when `GHEIM_API_KEY` is set (since 0.1.12; before, a key gave a
+bare `RemoteDetector`). Use `new CalibratedDetector()` for the model alone.
+
+Checksum-validated identifiers: CH/LI IBAN (mod 97, letters allowed in the
+account part), AHV (EAN-13 with the 756 prefix; dots, dashes, spaces or 13 bare digits),
+Swiss postal accounts `PP-NNNNNN-C` (modulo 10 recursive; short forms such as
+`80-2-2` only after an account word like PC, CCP, Postkonto, compte, conto),
+VAT-CHE (mod 11) and card numbers (Luhn). Amounts (`CHF 12'500`), law articles
+and dates do not match.
 
 ```ts
 import { CalibratedDetector, CompositeDetector } from "gheim";
@@ -256,6 +264,15 @@ at about 40 extra false positives; with it, the gain was small and the false
 positives remained. The default stays at 510; lower it only after measuring on
 your own documents.
 
+Long texts can also be cut into sentence-aligned windows of at most N
+characters before the token limit applies: `windowChars: 600` on `LocalDetector` / `CalibratedDetector`
+(`GHEIM_WINDOW_CHARS` on gheim-server; 150 characters of overlap; spans merged
+across window borders; numbering still runs once over the whole text). An
+external evaluation of entity-dense 6,000-character letters missed 18-24 % of
+the details with 510-token windows and 11-14 % with 600-character sentence
+pieces, but synthetic letters re-run against gheim-server 0.1.2 showed no
+difference, so it is opt-in.
+
 ### Repeated names
 
 A token classifier often tags a name once and skips a later occurrence of the
@@ -266,6 +283,26 @@ replaces shorter model fragments it contains (`Käthi` inside `Zbinden Käthi`).
 `propagateSurnames: true` also propagates the individual capitalised parts of
 each detected name, honorifics such as "Frau" excluded: higher recall, more
 false positives. `propagateNames: false` turns it off.
+
+### Repeated entities, split spans
+
+`Session` itself (every detector, remote included) masks every other
+occurrence of a string it has masked, in the same text or earlier in the
+session, with the same placeholder: whole words only, case-insensitive for
+strings of 3 or more characters (exact case below that), never inside a longer
+detected span; an occurrence containing a shorter detected fragment replaces
+it (`SIMONE GERBER` over `SIMONE`). This only ever masks more. Before
+numbering, same-label spans that overlap, or are separated by at most 2
+characters of whitespace or `- . / ( ) + '` (a comma too, for addresses), are
+merged into one entity, so `079 123 45` + `67` is one `<PHONE_1>`; a trailing
+full stop or comma is trimmed from phone, email, URL and account spans.
+Coalesced repeats restore to the first-seen spelling.
+
+### Offsets
+
+Span offsets are string indices in the SDK's own language
+(UTF-16 code units in JavaScript). gheim-server sends code
+points; `RemoteDetector` converts them, so emoji and other astral characters before a span no longer shift the mask.
 
 ### Whole words
 

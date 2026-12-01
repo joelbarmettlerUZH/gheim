@@ -40,7 +40,11 @@ def test_kinds():
     r = build_detector("remote", api_key="k", api_base="http://x/", timeout=5, detector_model="m")
     assert isinstance(r, RemoteDetector)
     assert (r.api_key, r.base_url, r.timeout, r.model) == ("k", "http://x", 5, "m")
-    assert isinstance(build_detector(api_key="k"), RemoteDetector)  # api_key implies remote
+    # An api_key without a detector kind means the composite over a remote model,
+    # so the checksum-validated regex front-end stays on.
+    implied = build_detector(api_key="k")
+    assert isinstance(implied, CompositeDetector)
+    assert isinstance(implied.model, RemoteDetector) and implied.model.api_key == "k"
 
 
 def test_pattern_flags_validator_and_errors():

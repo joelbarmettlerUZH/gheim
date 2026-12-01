@@ -306,7 +306,7 @@ for span in ner(text):
 // Node / Bun / browser via @huggingface/transformers (transformers.js).
 // Recommended: dtype: "fp16" when WebGPU is available (1.1 GB, byte-
 // equivalent to fp32 on the forensic probe), "q8" for low-RAM fallback
-// (557 MB, but see the JS-runtime caveat under Deployment formats below
+// (562 MB, but see the JS-runtime caveat under Deployment formats below
 // — int8 degrades sharply on Swiss edge cases via onnxruntime-web/WASM).
 // The `gheim` SDK picks this automatically via its `dtype: "auto"` default.
 import { pipeline } from "@huggingface/transformers";
@@ -409,7 +409,7 @@ The model is published in four formats:
   when WebGPU is available. Byte-equivalent to fp32 on the forensic
   probe. Selected with `dtype: "fp16"` (or `dtype: "auto"` in the
   `gheim` SDK, which picks this on WebGPU).
-- `onnx/model_quantized.onnx`: int8 dynamic-quantised ONNX export, 557 MB,
+- `onnx/model_quantized.onnx`: int8 dynamic-quantised ONNX export, 562 MB,
   intended for low-RAM mobile fallback. Selected with `dtype: "q8"`
   (or `dtype: "auto"` when WebGPU is not available). **JS-runtime
   caveat:** this file is essentially fp32-equivalent under Python
@@ -427,7 +427,7 @@ The model is published in four formats:
 | PyTorch fp32 | 2.2 GB | 0.9105 | 0.9461 | (baseline) | (baseline) |
 | ONNX fp32 | 2.2 GB | 0.9105 | 0.9461 | 0.000 | 0.000 |
 | ONNX fp16 | 1.1 GB | ≈0.9105 | ≈0.9461 | 0.000* | 0.000* |
-| ONNX int8 (dynamic) | 557 MB | 0.9044 | 0.9448 | −0.0061 | −0.0013 |
+| ONNX int8 (dynamic) | 562 MB | 0.9044 | 0.9448 | −0.0061 | −0.0013 |
 
 *fp16 measured equivalent to fp32 on the 212-case forensic probe and on a
 ~150k-token logit-divergence sample (mean abs logit diff 0.0011, 100%

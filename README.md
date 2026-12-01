@@ -11,7 +11,7 @@
   <a href="https://pypi.org/project/gheim/"><img src="https://img.shields.io/pypi/v/gheim?color=blue&label=PyPI" alt="PyPI"></a>
   <a href="https://www.npmjs.com/package/gheim"><img src="https://img.shields.io/npm/v/gheim?color=blue&label=npm" alt="npm"></a>
   <a href="https://huggingface.co/joelbarmettler/gheim-ch-560m"><img src="https://img.shields.io/badge/HF%20model-gheim--ch--560m-yellow" alt="HF model"></a>
-  <a href="https://huggingface.co/datasets/joelbarmettler/gheim-ch-pii-171k"><img src="https://img.shields.io/badge/HF%20dataset-gheim--ch--pii--171k-yellow" alt="HF dataset"></a>
+  <a href="https://huggingface.co/datasets/joelbarmettler/gheim-ch-pii-212k"><img src="https://img.shields.io/badge/HF%20dataset-gheim--ch--pii--212k-yellow" alt="HF dataset"></a>
   <a href="https://github.com/joelbarmettlerUZH/gheim/pkgs/container/gheim-server"><img src="https://img.shields.io/badge/ghcr.io-gheim--server-blue" alt="ghcr"></a>
   <a href="https://www.apache.org/licenses/LICENSE-2.0"><img src="https://img.shields.io/badge/license-Apache%202.0-green" alt="Apache 2.0"></a>
   <a href="https://github.com/joelbarmettlerUZH/gheim"><img src="https://img.shields.io/github/stars/joelbarmettlerUZH/gheim?style=social" alt="GitHub stars"></a>
@@ -45,7 +45,7 @@ bounded hold-back buffer.
 | 🟦 | JS / TS SDK | [`packages/gheim-js`](packages/gheim-js) · [npm](https://www.npmjs.com/package/gheim) | `npm install gheim openai` |
 | 🐳 | Detection server | [`server`](server) | `docker pull ghcr.io/joelbarmettlerUZH/gheim-server` |
 | 🤗 | Model | [`gheim-ch-560m`](https://huggingface.co/joelbarmettler/gheim-ch-560m) · [model card](MODEL_CARD.md) | 560M, Apache 2.0, ONNX int8 |
-| 📚 | Dataset | [`gheim-ch-pii-171k`](https://huggingface.co/datasets/joelbarmettler/gheim-ch-pii-171k) · [dataset card](DATASET_CARD.md) | 171k chunks, 5 langs, CC BY 4.0 |
+| 📚 | Dataset | [`gheim-ch-pii-212k`](https://huggingface.co/datasets/joelbarmettler/gheim-ch-pii-212k) · [dataset card](DATASET_CARD.md) | 212k chunks, 5 langs, CC BY 4.0 |
 
 ## Quick start
 
@@ -112,40 +112,49 @@ det = RemoteDetector(base_url="http://your-host:8080", api_key="your-key")
 ```
 
 Model weights are baked into the image, `HF_HUB_OFFLINE=1` at runtime;
-works in air-gapped environments. See the [server README](server/README.md).
+works in air-gapped environments. `latest` follows `main`; pin a release tag
+(`0.1.2`, and `v0.1.3` onwards) or the digest from its GitHub release notes.
+Images up to 0.1.1 served `openai/privacy-filter`, not `gheim-ch-560m`. See the [server README](server/README.md).
 
 ## The Swiss-tuned model
 
 `joelbarmettler/gheim-ch-560m` is the default detector when running locally:
-a fine-tune of `xlm-roberta-large` on 171k Swiss-domain chunks across the
-four official Swiss languages (de_CH, fr_CH, it_CH, rm) plus English.
+a fine-tune of `xlm-roberta-large` on the 212k-chunk `gheim-ch-pii-212k`
+dataset across the four official Swiss languages (de_CH, fr_CH, it_CH, rm)
+plus English.
 
 | | strict-span F1 | char F1 |
 |---|---:|---:|
-| `gheim-ch-560m` (this) | **0.916** | **0.958** |
-| `openai/privacy-filter` (1.4B MoE, zero-shot) | 0.443 | 0.610 |
-| Microsoft Presidio Analyzer | 0.434 | 0.562 |
-| `Davlan/xlm-roberta-base-ner-hrl` (PER cell) | n/a | 0.728 PER |
-| spaCy `de/fr/it_core_news_lg` (PER cell) | n/a | 0.621 PER |
+| `gheim-ch-560m` (this) | **0.910** | **0.946** |
+| `openai/privacy-filter` (1.4B MoE, ONNX, zero-shot) | 0.449 | 0.619 |
+| Microsoft Presidio Analyzer | 0.398 | 0.501 |
+| `Davlan/xlm-roberta-base-ner-hrl` (PER cell) | n/a | 0.733 PER |
+| spaCy `de/fr/it_core_news_lg` (PER cell) | n/a | 0.574 PER |
 
-All seven contestants scored on the same 15,861-chunk held-out test split.
+All contestants scored on the same 21,246-chunk held-out test split.
 Full comparison matrix and methodology in [`MODEL_CARD.md`](MODEL_CARD.md);
-raw numbers in [`eval/positioning_matrix.json`](eval/positioning_matrix.json).
+every number above comes from [`eval/RELEASE_NUMBERS.md`](eval/RELEASE_NUMBERS.md),
+the single source of truth for released figures.
 
-The model also ships as `onnx/model_quantized.onnx` (int8, 552 MB) so the
-demo at [gheim.ch](https://gheim.ch) runs entirely in the browser via
-`@huggingface/transformers`.
+A sibling checkpoint, [`gheim-ch-560m-research`](https://huggingface.co/joelbarmettler/gheim-ch-560m-research),
+transfers better to Swiss news text but is licensed **CC BY-NC-SA 4.0 with a
+Reuters research-only rider: non-commercial use only**.
+
+The model also ships as `onnx/model_quantized.onnx` (int8, 562 MB) and
+`onnx/model_fp16.onnx` (fp16, 1.1 GB), so the demo at [gheim.ch](https://gheim.ch)
+runs entirely in the browser via `@huggingface/transformers` (fp16 on WebGPU,
+int8 otherwise).
 
 ## The dataset
 
-`joelbarmettler/gheim-ch-pii-171k` is the training corpus released with the
-model. 171,336 chunks across de_CH / fr_CH / it_CH / rm / en, 8 PII
-categories, BIOES-tagged. Annotations are machine-generated (LLM labelling
+`joelbarmettler/gheim-ch-pii-212k` is the training corpus released with the
+model. 212,503 chunks (179,355 real, 33,148 synthetic) across de_CH / fr_CH /
+it_CH / rm / en, 8 PII categories, BIOES-tagged, split 170,001 / 21,256 /
+21,246. Annotations are machine-generated (three open-weights LLM labellers
 plus checksum-validated regex augmentation, with synthetic gap-fill for
-sparse cells); a 4-way subagent labelling on a 176-chunk sample yielded
-F1 ≈ 0.66 against majority vote, an upper bound on label noise. See
-[`DATASET_CARD.md`](DATASET_CARD.md) for the curation pipeline, per-cell
-distribution, and reuse instructions.
+sparse cells). See [`DATASET_CARD.md`](DATASET_CARD.md) for the curation
+pipeline, the label-noise audit, per-cell distribution, and reuse
+instructions.
 
 ## License
 

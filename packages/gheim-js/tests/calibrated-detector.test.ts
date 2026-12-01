@@ -66,12 +66,13 @@ describe("defaultDetector wiring", () => {
     }
   });
 
-  test("returns RemoteDetector when GHEIM_API_KEY is set", () => {
+  test("returns the composite over a RemoteDetector when GHEIM_API_KEY is set", () => {
     const prev = process.env.GHEIM_API_KEY;
     process.env.GHEIM_API_KEY = "test-key";
     try {
       const det = defaultDetector();
-      expect(det).toBeInstanceOf(RemoteDetector);
+      expect(det).toBeInstanceOf(CompositeDetector);
+      expect((det as CompositeDetector).model).toBeInstanceOf(RemoteDetector);
     } finally {
       if (prev === undefined) delete process.env.GHEIM_API_KEY;
       else process.env.GHEIM_API_KEY = prev;

@@ -86,4 +86,4 @@ Per-language char F1 on ZurichNLP/swissner's de / fr / it / rm test splits (200 
 |---|---:|---:|---:|---:|---:|
 | PyTorch fp32 | 2.2 GB | 0.910 | 0.946 | (baseline) | (baseline) |
 | ONNX fp32    | 2.2 GB | 0.910 | 0.946 | 0.000 | 0.000 |
-| ONNX int8 (dynamic) | 557 MB | 0.904 | 0.945 | -0.0061 | -0.0013 |
+| ONNX int8 (dynamic) | 562 MB | 0.904 | 0.945 | -0.0061 | -0.0013 |

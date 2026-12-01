@@ -9,18 +9,34 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Annotated, Any
 
-from .sentinels import SENTINEL_RE, Sentinel, find_sentinels, label_tag
+from .sentinels import SENTINEL_RE, TAG_TO_LABEL, Sentinel, find_sentinels, label_tag
 
 if TYPE_CHECKING:
     from ..detectors.base import Detector, Span
     from ..normalizers import Normalizer
 
 
-# Maximum number of whitespace characters allowed between two spans for them to
-# count as "adjacent" and be merged. Covers the common BPE artifact where the
-# tokenizer splits an email into two adjacent same-label spans.
-_MERGE_GAP = 1
+# Two same-label spans separated by at most ``_MERGE_GAP`` characters, all of
+# them whitespace or ``_MERGE_PUNCT``, are one entity. Token classifiers split
+# Swiss phone numbers (``079 123 45`` + ``67``), hyphenated names and emails
+# into adjacent pieces; numbering each piece separately gives one entity two
+# placeholders. A comma only joins addresses (``Seeweg 3`` + ``, 8000 Zürich``):
+# between two names it separates two people.
+_MERGE_GAP = 2
+_MERGE_PUNCT = frozenset("-./()+'\u2019")
+_MERGE_PUNCT_BY_LABEL: dict[str, frozenset[str]] = {"private_address": frozenset(",")}
 
+# Labels whose surface never ends in sentence punctuation; a detector that
+# includes the full stop after a phone number (``12.``) would otherwise store
+# ``079 123 45 12.`` and miss every repeat that is not followed by a stop.
+_TRAILING_PUNCT_LABELS = frozenset({
+    "private_phone", "private_email", "private_url", "account_number",
+})
+_TRAILING_PUNCT = ".,;:!?"
+
+# Repeat propagation: a known surface is matched case-insensitively only when it
+# has at least this many characters; shorter ones are matched with exact case.
+_PROPAGATE_MIN_CASELESS = 3
 
 @dataclass(frozen=True, slots=True)
 class MergedSpan:
@@ -53,9 +69,22 @@ def _normalize_surface(s: str) -> str:
     return " ".join(unicodedata.normalize("NFKC", s).casefold().split())
 
 
+def _mergeable_gap(gap: str, label: str) -> bool:
+    if len(gap) > _MERGE_GAP:
+        return False
+    extra = _MERGE_PUNCT_BY_LABEL.get(label, frozenset())
+    return all(ch.isspace() or ch in _MERGE_PUNCT or ch in extra for ch in gap)
+
+
 def _merge_adjacent(text: str, spans: list[Span]) -> list[tuple[int, int, str]]:
-    """Merge runs of same-label spans that touch (or are separated by ≤ ``_MERGE_GAP``
-    whitespace characters)."""
+    """Merge same-label spans that overlap or are separated only by a short
+    gap of whitespace or joining punctuation (see ``_MERGE_GAP``).
+
+    ``spans`` must be sorted by (start, -length). A span overlapping the
+    previous one of a *different* label is dropped (first wins); one of the
+    same label extends it, so the tail of an overlapping span is never left
+    unmasked.
+    """
     out: list[tuple[int, int, str]] = []
     for span in spans:
         if span.start < 0 or span.end > len(text) or span.start >= span.end:
@@ -65,18 +94,22 @@ def _merge_adjacent(text: str, spans: list[Span]) -> list[tuple[int, int, str]]:
             continue
         prev_start, prev_end, prev_label = out[-1]
         if span.start < prev_end:
-            # Overlap — drop the later span (greedy first-wins).
+            if span.label == prev_label:
+                out[-1] = (prev_start, max(prev_end, span.end), prev_label)
             continue
-        gap = text[prev_end : span.start]
-        if (
-            span.label == prev_label
-            and len(gap) <= _MERGE_GAP
-            and gap.strip() == ""
-        ):
+        if span.label == prev_label and _mergeable_gap(text[prev_end:span.start], span.label):
             out[-1] = (prev_start, span.end, prev_label)
         else:
             out.append((span.start, span.end, span.label))
-    return out
+    return [_trim_trailing_punct(text, t) for t in out]
+
+
+def _trim_trailing_punct(text: str, span: tuple[int, int, str]) -> tuple[int, int, str]:
+    start, end, label = span
+    if label in _TRAILING_PUNCT_LABELS:
+        while end - 1 > start and text[end - 1] in _TRAILING_PUNCT:
+            end -= 1
+    return start, end, label
 
 
 @dataclass
@@ -220,34 +253,27 @@ class Session:
             taken.append((start, end))
         if taken:
             spans = _cut_out_sentinels(text, spans, taken)
-        if not spans:
-            return ApplySpansResult(redacted=text, merged=[])
         sorted_spans = sorted(spans, key=lambda s: (s.start, -(s.end - s.start)))
         merged_tuples = _merge_adjacent(text, sorted_spans)
+
+        # Repeat propagation: the model often tags one occurrence of a name or
+        # number and misses the others (a 1,200-character letter repeating one
+        # name 11 times and one phone 8 times came back with 5 spans for the 19
+        # occurrences). Every other whole-word occurrence of a surface found in
+        # this text, or already held by the session, gets the same placeholder.
+        merged_tuples = _propagate_known_surfaces(text, merged_tuples, self.mapping, taken)
+        if not merged_tuples:
+            return ApplySpansResult(redacted=text, merged=[])
+
         out: list[str] = []
         cursor = 0
         for span_start, span_end, label in merged_tuples:
-            if span_start < cursor:
-                continue
-            if span_start < 0 or span_end > len(text) or span_start >= span_end:
-                continue
             surface = text[span_start:span_end]
             out.append(text[cursor:span_start])
             out.append(self.allocate(label, surface))
             cursor = span_end
         out.append(text[cursor:])
         redacted = "".join(out)
-
-        # Duplicate-surface recovery: the model often catches one occurrence
-        # of a name (greeting) but misses a second occurrence in the
-        # signature. Once we know "Lukas Brunner" is a person, every
-        # remaining occurrence in the text is also a person — coalesces
-        # to the same sentinel by design. Patches BOTH the redacted
-        # string AND the merged span list so UI consumers (bar overlays,
-        # highlighters) see the recovered occurrences too.
-        redacted, merged_tuples = _recover_duplicate_occurrences(
-            text, redacted, merged_tuples, self.mapping,
-        )
 
         merged_spans = [
             MergedSpan(start=s, end=e, label=label) for s, e, label in merged_tuples
@@ -359,65 +385,57 @@ def _trimmed_piece(text: str, span: Span, start: int, end: int) -> list[Span]:
     return [Span(span.label, start, end, text[start:end], span.score)]
 
 
-def _recover_duplicate_occurrences(
-    text: str,
-    redacted: str,
-    merged_tuples: list[tuple[int, int, str]],
-    mapping: dict[str, str],
-) -> tuple[str, list[tuple[int, int, str]]]:
-    """Substitute remaining occurrences of each known surface with its sentinel,
-    AND emit merged-span entries for those occurrences in the original text.
+def _label_for_tag(tag: str) -> str:
+    """Label to allocate under for a sentinel tag held by the session.
 
-    Catches the common case where a name appears in the greeting AND in
-    the signature but the model only flagged one occurrence. Coalesces
-    to the same sentinel by design.
-
-    Patches BOTH outputs in lockstep:
-      - ``redacted`` gets each remaining occurrence replaced with its sentinel
-      - ``merged_tuples`` gets a new (start, end, label) per remaining
-        occurrence (offsets into the ORIGINAL text), so bar overlays and
-        other span consumers see them too.
-
-    Word-boundary safe via Unicode-aware regex: ``Müller.`` matches but
-    ``Müllergasse`` doesn't. Surfaces are tried longest-first so a
-    "Joel Barmettler" sentinel doesn't get partially shadowed by a
-    separate "Joel" sentinel.
+    ``allocate`` maps a label to its tag with :func:`label_tag`, which upper-cases
+    unknown labels, so lower-casing an unknown tag gives a label with that tag.
     """
-    # surface -> label: derived from the spans the detector already
-    # emitted, since `mapping` only carries {sentinel -> surface}.
-    surface_to_label: dict[str, str] = {
-        text[s:e]: lbl for s, e, lbl in merged_tuples
-    }
-    covered: list[tuple[int, int]] = [(s, e) for s, e, _ in merged_tuples]
+    return TAG_TO_LABEL.get(tag, tag.lower())
 
-    def _overlaps(s: int, e: int) -> bool:
-        return any(s < ce and e > cs for cs, ce in covered)
 
-    items = sorted(
-        ((sentinel, surface) for sentinel, surface in mapping.items() if surface),
-        key=lambda x: -len(x[1]),
-    )
-    result = redacted
-    additional: list[tuple[int, int, str]] = []
-    for sentinel, surface in items:
-        # ``re`` `\w` is unicode-aware on str patterns; surround the
-        # surface with negative lookbehind/lookahead for "letter, digit,
-        # or underscore" so we don't match inside a longer word.
-        pattern = re.compile(rf"(?<!\w){re.escape(surface)}(?!\w)")
-        # 1. patch the redacted string
-        result = pattern.sub(sentinel, result)
-        # 2. find ORIGINAL-text occurrences and stage merged-span entries
-        label = surface_to_label.get(surface)
-        if label is None:
+def _propagate_known_surfaces(
+    text: str,
+    spans: list[tuple[int, int, str]],
+    mapping: Mapping[str, str],
+    taken: list[tuple[int, int]],
+) -> list[tuple[int, int, str]]:
+    """Add a span for every other occurrence of a known surface in ``text``.
+
+    Known surfaces are the ones of ``spans`` (found in this text) plus every
+    surface the session already holds in ``mapping``. An occurrence matches as
+    a whole word (no letter, digit or underscore on either side); surfaces of
+    at least ``_PROPAGATE_MIN_CASELESS`` characters match case-insensitively,
+    shorter ones only with exact case. Longer surfaces are tried first. An
+    occurrence inside an existing span, or straddling one, is skipped; one
+    that wholly contains shorter spans (``SIMONE`` of ``SIMONE GERBER``)
+    replaces them. The result is sorted, non-overlapping, and never covers
+    less than ``spans`` did.
+    """
+    known: dict[str, str] = {}
+    for start, end, label in spans:
+        known.setdefault(text[start:end], label)
+    for sentinel, surface in mapping.items():
+        parsed = Sentinel.parse(sentinel)
+        if parsed is not None and surface:
+            known.setdefault(surface, _label_for_tag(parsed.tag))
+
+    result = list(spans)
+    for surface in sorted(known, key=lambda x: (-len(x), x)):
+        if not surface.strip():
             continue
+        flags = re.IGNORECASE if len(surface) >= _PROPAGATE_MIN_CASELESS else 0
+        pattern = re.compile(rf"(?<!\w){re.escape(surface)}(?!\w)", flags)
         for m in pattern.finditer(text):
             start, end = m.start(), m.end()
-            if _overlaps(start, end):
+            if any(start < te and ts < end for ts, te in taken):
                 continue
-            additional.append((start, end, label))
-            covered.append((start, end))
-
-    if not additional:
-        return result, merged_tuples
-    augmented = sorted(merged_tuples + additional, key=lambda t: t[0])
-    return result, augmented
+            hits = [sp for sp in result if start < sp[1] and sp[0] < end]
+            if any(sp[0] <= start and end <= sp[1] for sp in hits):
+                continue  # already covered by a span at least as long
+            if any(sp[0] < start or end < sp[1] for sp in hits):
+                continue  # straddles a span boundary: leave it to the detector
+            result = [sp for sp in result if sp not in hits]
+            result.append((start, end, known[surface]))
+    result.sort(key=lambda sp: sp[0])
+    return result

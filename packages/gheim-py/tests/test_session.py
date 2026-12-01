@@ -64,15 +64,28 @@ def test_apply_spans_does_not_merge_different_labels():
     assert s.mapping == {"<PERSON_1>": "Alice", "<EMAIL_1>": "joel@example.com"}
 
 
-def test_apply_spans_skips_overlap():
+def test_apply_spans_merges_overlapping_same_label():
+    # Overlapping spans of one label are one entity: dropping the later one
+    # (the old behaviour) left its tail "ef" unmasked.
     s = Session()
     text = "abcdef"
     spans = [
         Span("private_person", start=0, end=4, text="abcd"),
-        Span("private_person", start=2, end=6, text="cdef"),  # overlaps — should be dropped
+        Span("private_person", start=2, end=6, text="cdef"),
     ]
     out = s.apply_spans(text, spans)
-    assert out == "<PERSON_1>ef"
+    assert out == "<PERSON_1>"
+    assert s.mapping == {"<PERSON_1>": "abcdef"}
+
+
+def test_apply_spans_overlap_of_different_labels_keeps_first():
+    s = Session()
+    text = "abcdef"
+    spans = [
+        Span("private_person", start=0, end=4, text="abcd"),
+        Span("private_address", start=2, end=6, text="cdef"),
+    ]
+    assert s.apply_spans(text, spans) == "<PERSON_1>ef"
 
 
 def test_apply_spans_coalesces_repeated_surface():

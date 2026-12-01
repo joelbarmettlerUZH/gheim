@@ -1,0 +1,773 @@
+{
+ "_comment": "Shared cross-language test vectors for gheim-py and gheim-js. Span offsets are Unicode code points, the unit of the gheim-server wire protocol; gheim-js converts them to UTF-16 before use. Generated from gheim-py and reviewed by hand; both SDKs must produce exactly these outputs.",
+ "apply": [
+  {
+   "name": "repeat_case_insensitive",
+   "note": "finding 1: every case variant of a detected surface gets the same placeholder",
+   "text": "Simone Gerber schreibt. SIMONE GERBER, simone gerber.",
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 0,
+     "end": 13
+    }
+   ],
+   "redacted": "<PERSON_1> schreibt. <PERSON_1>, <PERSON_1>.",
+   "mapping": {
+    "<PERSON_1>": "Simone Gerber"
+   },
+   "merged": [
+    {
+     "label": "private_person",
+     "text": "Simone Gerber"
+    },
+    {
+     "label": "private_person",
+     "text": "SIMONE GERBER"
+    },
+    {
+     "label": "private_person",
+     "text": "simone gerber"
+    }
+   ]
+  },
+  {
+   "name": "repeat_phone_trailing_stop",
+   "note": "findings 1+3: split phone with a trailing full stop merges, is trimmed, and propagates",
+   "text": "Tel. 079 456 78 12. Nochmals 079 456 78 12, danke.",
+   "spans": [
+    {
+     "label": "private_phone",
+     "start": 5,
+     "end": 15
+    },
+    {
+     "label": "private_phone",
+     "start": 16,
+     "end": 19
+    }
+   ],
+   "redacted": "Tel. <PHONE_1>. Nochmals <PHONE_1>, danke.",
+   "mapping": {
+    "<PHONE_1>": "079 456 78 12"
+   },
+   "merged": [
+    {
+     "label": "private_phone",
+     "text": "079 456 78 12"
+    },
+    {
+     "label": "private_phone",
+     "text": "079 456 78 12"
+    }
+   ]
+  },
+  {
+   "name": "repeat_replaces_fragment",
+   "note": "finding 1: an occurrence that contains a shorter detected span replaces it",
+   "text": "Hallo Simone Gerber. Gruss SIMONE GERBER",
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 6,
+     "end": 19
+    },
+    {
+     "label": "private_person",
+     "start": 27,
+     "end": 33
+    }
+   ],
+   "redacted": "Hallo <PERSON_1>. Gruss <PERSON_1>",
+   "mapping": {
+    "<PERSON_1>": "Simone Gerber"
+   },
+   "merged": [
+    {
+     "label": "private_person",
+     "text": "Simone Gerber"
+    },
+    {
+     "label": "private_person",
+     "text": "SIMONE GERBER"
+    }
+   ]
+  },
+  {
+   "name": "repeat_whole_word_only",
+   "note": "finding 1: never inside a longer word",
+   "text": "Anna, Annabelle, ANNA.",
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 0,
+     "end": 4
+    }
+   ],
+   "redacted": "<PERSON_1>, Annabelle, <PERSON_1>.",
+   "mapping": {
+    "<PERSON_1>": "Anna"
+   },
+   "merged": [
+    {
+     "label": "private_person",
+     "text": "Anna"
+    },
+    {
+     "label": "private_person",
+     "text": "ANNA"
+    }
+   ]
+  },
+  {
+   "name": "repeat_short_surface_exact_case",
+   "note": "finding 1: surfaces under 3 characters propagate with exact case only",
+   "text": "Al and AL and al.",
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 0,
+     "end": 2
+    }
+   ],
+   "redacted": "<PERSON_1> and AL and al.",
+   "mapping": {
+    "<PERSON_1>": "Al"
+   },
+   "merged": [
+    {
+     "label": "private_person",
+     "text": "Al"
+    }
+   ]
+  },
+  {
+   "name": "repeat_not_inside_longer_span",
+   "note": "finding 1: a shorter surface is not propagated into a longer detected span",
+   "text": "Peter Keller-Huber traf Peter.",
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 0,
+     "end": 18
+    },
+    {
+     "label": "private_person",
+     "start": 24,
+     "end": 29
+    }
+   ],
+   "redacted": "<PERSON_1> traf <PERSON_2>.",
+   "mapping": {
+    "<PERSON_1>": "Peter Keller-Huber",
+    "<PERSON_2>": "Peter"
+   },
+   "merged": [
+    {
+     "label": "private_person",
+     "text": "Peter Keller-Huber"
+    },
+    {
+     "label": "private_person",
+     "text": "Peter"
+    }
+   ]
+  },
+  {
+   "name": "astral_before_name",
+   "note": "finding 2: offsets are code points; an emoji before a name must not shift the mask",
+   "text": "Hallo 😀 ich bin Anna Muster, Tel. 079 123 45 67.",
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 16,
+     "end": 27
+    },
+    {
+     "label": "private_phone",
+     "start": 34,
+     "end": 44
+    },
+    {
+     "label": "private_phone",
+     "start": 45,
+     "end": 47
+    }
+   ],
+   "redacted": "Hallo 😀 ich bin <PERSON_1>, Tel. <PHONE_1>.",
+   "mapping": {
+    "<PERSON_1>": "Anna Muster",
+    "<PHONE_1>": "079 123 45 67"
+   },
+   "merged": [
+    {
+     "label": "private_person",
+     "text": "Anna Muster"
+    },
+    {
+     "label": "private_phone",
+     "text": "079 123 45 67"
+    }
+   ]
+  },
+  {
+   "name": "combining_marks",
+   "note": "finding 2: a decomposed accent (e + U+0301) counts as two code points",
+   "text": "Zélie Dupont habite Rue du Lac 4.",
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 0,
+     "end": 13
+    },
+    {
+     "label": "private_address",
+     "start": 21,
+     "end": 33
+    }
+   ],
+   "redacted": "<PERSON_1> habite <ADDRESS_1>.",
+   "mapping": {
+    "<PERSON_1>": "Zélie Dupont",
+    "<ADDRESS_1>": "Rue du Lac 4"
+   },
+   "merged": [
+    {
+     "label": "private_person",
+     "text": "Zélie Dupont"
+    },
+    {
+     "label": "private_address",
+     "text": "Rue du Lac 4"
+    }
+   ]
+  },
+  {
+   "name": "mixed_scripts_astral",
+   "note": "finding 2: Cyrillic and several astral characters",
+   "text": "𝐀 Иван Петров 📞 079 123 45 67 ✉ ivan@example.ch",
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 2,
+     "end": 13
+    },
+    {
+     "label": "private_phone",
+     "start": 16,
+     "end": 29
+    },
+    {
+     "label": "private_email",
+     "start": 32,
+     "end": 47
+    }
+   ],
+   "redacted": "𝐀 <PERSON_1> 📞 <PHONE_1> ✉ <EMAIL_1>",
+   "mapping": {
+    "<PERSON_1>": "Иван Петров",
+    "<PHONE_1>": "079 123 45 67",
+    "<EMAIL_1>": "ivan@example.ch"
+   },
+   "merged": [
+    {
+     "label": "private_person",
+     "text": "Иван Петров"
+    },
+    {
+     "label": "private_phone",
+     "text": "079 123 45 67"
+    },
+    {
+     "label": "private_email",
+     "text": "ivan@example.ch"
+    }
+   ]
+  },
+  {
+   "name": "split_phone_hyphen",
+   "note": "finding 3: pieces joined by a hyphen merge",
+   "text": "Nummer 079-123-45-67 bitte.",
+   "spans": [
+    {
+     "label": "private_phone",
+     "start": 7,
+     "end": 17
+    },
+    {
+     "label": "private_phone",
+     "start": 18,
+     "end": 20
+    }
+   ],
+   "redacted": "Nummer <PHONE_1> bitte.",
+   "mapping": {
+    "<PHONE_1>": "079-123-45-67"
+   },
+   "merged": [
+    {
+     "label": "private_phone",
+     "text": "079-123-45-67"
+    }
+   ]
+  },
+  {
+   "name": "split_phone_two_spaces",
+   "note": "finding 3: a two-space gap merges",
+   "text": "Nummer 079 123 45  67 bitte.",
+   "spans": [
+    {
+     "label": "private_phone",
+     "start": 7,
+     "end": 17
+    },
+    {
+     "label": "private_phone",
+     "start": 19,
+     "end": 21
+    }
+   ],
+   "redacted": "Nummer <PHONE_1> bitte.",
+   "mapping": {
+    "<PHONE_1>": "079 123 45  67"
+   },
+   "merged": [
+    {
+     "label": "private_phone",
+     "text": "079 123 45  67"
+    }
+   ]
+  },
+  {
+   "name": "split_phone_parenthesis",
+   "note": "finding 3: +41 (0) prefix split from the rest",
+   "text": "Nummer +41 (0)79 123 45 67 bitte.",
+   "spans": [
+    {
+     "label": "private_phone",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "label": "private_phone",
+     "start": 11,
+     "end": 26
+    }
+   ],
+   "redacted": "Nummer <PHONE_1> bitte.",
+   "mapping": {
+    "<PHONE_1>": "+41 (0)79 123 45 67"
+   },
+   "merged": [
+    {
+     "label": "private_phone",
+     "text": "+41 (0)79 123 45 67"
+    }
+   ]
+  },
+  {
+   "name": "gap_too_long",
+   "note": "finding 3: a gap longer than 2 characters does not merge",
+   "text": "Nummer 079 123 45 - - 67",
+   "spans": [
+    {
+     "label": "private_phone",
+     "start": 7,
+     "end": 17
+    },
+    {
+     "label": "private_phone",
+     "start": 22,
+     "end": 24
+    }
+   ],
+   "redacted": "Nummer <PHONE_1> - - <PHONE_2>",
+   "mapping": {
+    "<PHONE_1>": "079 123 45",
+    "<PHONE_2>": "67"
+   },
+   "merged": [
+    {
+     "label": "private_phone",
+     "text": "079 123 45"
+    },
+    {
+     "label": "private_phone",
+     "text": "67"
+    }
+   ]
+  },
+  {
+   "name": "comma_separates_persons",
+   "note": "finding 3: a comma does not join two names",
+   "text": "Anna, Peter und Eva",
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "label": "private_person",
+     "start": 6,
+     "end": 11
+    }
+   ],
+   "redacted": "<PERSON_1>, <PERSON_2> und Eva",
+   "mapping": {
+    "<PERSON_1>": "Anna",
+    "<PERSON_2>": "Peter"
+   },
+   "merged": [
+    {
+     "label": "private_person",
+     "text": "Anna"
+    },
+    {
+     "label": "private_person",
+     "text": "Peter"
+    }
+   ]
+  },
+  {
+   "name": "comma_joins_address",
+   "note": "finding 3: a comma joins address pieces",
+   "text": "Seeweg 3, 8000 Zürich",
+   "spans": [
+    {
+     "label": "private_address",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "label": "private_address",
+     "start": 10,
+     "end": 21
+    }
+   ],
+   "redacted": "<ADDRESS_1>",
+   "mapping": {
+    "<ADDRESS_1>": "Seeweg 3, 8000 Zürich"
+   },
+   "merged": [
+    {
+     "label": "private_address",
+     "text": "Seeweg 3, 8000 Zürich"
+    }
+   ]
+  },
+  {
+   "name": "overlap_same_label_unions",
+   "note": "finding 3: overlapping same-label spans are unioned, the tail is not leaked",
+   "text": "abcdef",
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "label": "private_person",
+     "start": 2,
+     "end": 6
+    }
+   ],
+   "redacted": "<PERSON_1>",
+   "mapping": {
+    "<PERSON_1>": "abcdef"
+   },
+   "merged": [
+    {
+     "label": "private_person",
+     "text": "abcdef"
+    }
+   ]
+  }
+ ],
+ "windows": [
+  {
+   "name": "short_text_one_window",
+   "text": "Kurz. Ganz kurz.",
+   "max_chars": 100,
+   "overlap_chars": 30,
+   "windows": [
+    [
+     0,
+     16
+    ]
+   ]
+  },
+  {
+   "name": "sentences",
+   "text": "Guten Tag. Ich heisse Lea Brändli und wohne in Emmen! Meine Nummer ist 079 123 45 67. Bitte rufen Sie mich an? Vielen Dank für Ihre Hilfe … Freundliche Grüsse, Lea Brändli. Ein weiterer Satz folgt hier. Und noch einer, damit es lang genug wird.",
+   "max_chars": 80,
+   "overlap_chars": 30,
+   "windows": [
+    [
+     0,
+     54
+    ],
+    [
+     26,
+     86
+    ],
+    [
+     60,
+     140
+    ],
+    [
+     111,
+     173
+    ],
+    [
+     152,
+     203
+    ],
+    [
+     173,
+     244
+    ]
+   ]
+  },
+  {
+   "name": "newlines_and_words",
+   "text": "Zeile eins mit Text\nZeile zwei mit mehr Text\n\nAbsatz drei ohne Punkt aber mit vielen Wörtern die weiterlaufen und weiterlaufen und weiterlaufen",
+   "max_chars": 40,
+   "overlap_chars": 15,
+   "windows": [
+    [
+     0,
+     40
+    ],
+    [
+     26,
+     63
+    ],
+    [
+     53,
+     93
+    ],
+    [
+     78,
+     114
+    ],
+    [
+     110,
+     143
+    ]
+   ]
+  },
+  {
+   "name": "no_whitespace",
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "max_chars": 100,
+   "overlap_chars": 20,
+   "windows": [
+    [
+     0,
+     100
+    ],
+    [
+     80,
+     180
+    ],
+    [
+     160,
+     250
+    ]
+   ]
+  },
+  {
+   "name": "zero_overlap",
+   "text": "eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf",
+   "max_chars": 20,
+   "overlap_chars": 0,
+   "windows": [
+    [
+     0,
+     20
+    ],
+    [
+     20,
+     38
+    ],
+    [
+     38,
+     57
+    ],
+    [
+     57,
+     62
+    ]
+   ]
+  },
+  {
+   "name": "disabled",
+   "text": "a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c a b c ",
+   "max_chars": 0,
+   "overlap_chars": 0,
+   "windows": [
+    [
+     0,
+     300
+    ]
+   ]
+  }
+ ],
+ "structured": [
+  {
+   "name": "ahv_bare_digits",
+   "note": "finding 5: AHV as 13 bare digits, EAN-13 check digit",
+   "text": "Meine AHV-Nummer ist 7561234567897, bitte notieren.",
+   "expect": [
+    {
+     "label": "account_number",
+     "text": "7561234567897"
+    }
+   ]
+  },
+  {
+   "name": "ahv_dotted",
+   "note": "AHV with dots",
+   "text": "AHV 756.1234.5678.97",
+   "expect": [
+    {
+     "label": "account_number",
+     "text": "756.1234.5678.97"
+    }
+   ]
+  },
+  {
+   "name": "ahv_dashes_spaces",
+   "note": "finding 5: AHV typed with dashes or spaces",
+   "text": "Mini AHV-Nr. isch 756-8002-1143-52, die vo mire Frau 756 9217 0034 55.",
+   "expect": [
+    {
+     "label": "account_number",
+     "text": "756-8002-1143-52"
+    },
+    {
+     "label": "account_number",
+     "text": "756 9217 0034 55"
+    }
+   ]
+  },
+  {
+   "name": "postal_account_resident",
+   "note": "finding 5: postal account in a resident question",
+   "text": "Mein Postkonto ist 85-123456-7, kann die Gemeinde dorthin zahlen?",
+   "expect": [
+    {
+     "label": "account_number",
+     "text": "85-123456-7"
+    }
+   ]
+  },
+  {
+   "name": "ahv_bad_check",
+   "note": "a wrong check digit is not an AHV number",
+   "text": "AHV 7561234567890",
+   "expect": []
+  },
+  {
+   "name": "iban_ch",
+   "note": "CH IBAN with spaces",
+   "text": "IBAN CH93 0076 2011 6238 5295 7 danke",
+   "expect": [
+    {
+     "label": "account_number",
+     "text": "CH93 0076 2011 6238 5295 7"
+    }
+   ]
+  },
+  {
+   "name": "iban_li",
+   "note": "finding 5: Liechtenstein IBAN",
+   "text": "Konto LI21 0881 0000 2324 013A A bei der Bank",
+   "expect": [
+    {
+     "label": "account_number",
+     "text": "LI21 0881 0000 2324 013A A"
+    }
+   ]
+  },
+  {
+   "name": "iban_bad_check",
+   "note": "a wrong IBAN check digit is not an IBAN",
+   "text": "IBAN CH94 0076 2011 6238 5295 7",
+   "expect": []
+  },
+  {
+   "name": "postal_account_full",
+   "note": "finding 5: postal account PP-NNNNNN-C with a valid check digit",
+   "text": "Einzahlung auf PC 12-345678-6 bis Ende Monat.",
+   "expect": [
+    {
+     "label": "account_number",
+     "text": "12-345678-6"
+    }
+   ]
+  },
+  {
+   "name": "postal_account_short_with_context",
+   "note": "short postal account after an account word",
+   "text": "Spenden an Postkonto 80-2-2, merci.",
+   "expect": [
+    {
+     "label": "account_number",
+     "text": "80-2-2"
+    }
+   ]
+  },
+  {
+   "name": "postal_account_short_no_context",
+   "note": "short form without an account word is not taken (one in ten passes by chance)",
+   "text": "Siehe Seiten 80-2-2 im Anhang.",
+   "expect": []
+  },
+  {
+   "name": "postal_account_bad_check",
+   "note": "a wrong check digit is not a postal account",
+   "text": "PC-Konto 12-345678-9",
+   "expect": []
+  },
+  {
+   "name": "amount_francs",
+   "note": "no false positive on amounts",
+   "text": "Die Miete beträgt 3000 Franken, die Kaution CHF 12'500.- und 1'250.50 Fr.",
+   "expect": []
+  },
+  {
+   "name": "law_articles",
+   "note": "no false positive on law article numbers",
+   "text": "Gemäss Art. 336c Abs. 1 lit. c OR und BGE 145 III 123 sowie SR 210.",
+   "expect": []
+  },
+  {
+   "name": "dates_not_accounts",
+   "note": "dates are dates, never account numbers",
+   "text": "Termin am 12-03-2024, Frist 2024-03-12, Stichtag 31.12.2025.",
+   "expect": [
+    {
+     "label": "private_date",
+     "text": "2024-03-12"
+    },
+    {
+     "label": "private_date",
+     "text": "31.12.2025"
+    }
+   ]
+  },
+  {
+   "name": "phone_inside_digits",
+   "note": "the phone pattern needs a word boundary before a leading 0",
+   "text": "Referenz 10791234567 und Tel. 079 123 45 67",
+   "expect": [
+    {
+     "label": "private_phone",
+     "text": "079 123 45 67"
+    }
+   ]
+  }
+ ]
+}

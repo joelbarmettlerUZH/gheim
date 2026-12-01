@@ -1,5 +1,12 @@
-/** Remote detector — calls a gheim-server (or compatible) over HTTP. */
-import { type Detector, type Span, trimSpan } from "./base.ts";
+/**
+ * Remote detector — calls a gheim-server (or compatible) over HTTP.
+ *
+ * The wire protocol counts `start`/`end` in Unicode code points (Python string
+ * indices). JavaScript strings index UTF-16 code units, so the spans are
+ * converted before use; without that, every emoji or other astral character
+ * before a span shifted the mask by one unit.
+ */
+import { type Detector, type Span, codePointOffsets, trimSpan } from "./base.ts";
 
 export const DEFAULT_BASE_URL = "https://api.gheim.ch";
 export const DEFAULT_MODEL = "joelbarmettler/gheim-ch-560m";
@@ -44,8 +51,12 @@ export class RemoteDetector implements Detector {
     }
     const data = (await resp.json()) as { spans?: Array<Omit<Span, "text">> };
     const out: Span[] = [];
+    // The server counts code points; JavaScript strings count UTF-16 units.
+    const toUnits = codePointOffsets(text);
     for (const item of data.spans ?? []) {
-      let { start, end } = item;
+      let start = toUnits(item.start);
+      let end = toUnits(item.end);
+      if (start >= end) continue;
       if (this.trimWhitespace) {
         const trimmed = trimSpan(text, start, end);
         if (!trimmed) continue;

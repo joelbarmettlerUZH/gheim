@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import threading
+from bisect import bisect_left
 from dataclasses import dataclass, field
 from typing import Annotated, Any
 
+from ._windows import DEFAULT_WINDOW_OVERLAP_CHARS, plan_windows
 from .base import Span, snap_to_words, trim_span
 
 DEFAULT_MODEL = "joelbarmettler/gheim-ch-560m"
@@ -62,6 +64,17 @@ class LocalDetector:
         "Token overlap between consecutive windows. Must exceed the longest "
         "PII span you expect to detect; default 32 covers all realistic cases.",
     ] = _DEFAULT_OVERLAP_TOKENS
+    window_chars: Annotated[
+        int,
+        "Opt-in sentence-aligned character windows: when > 0, long inputs are "
+        "cut into windows of at most this many characters, ending at sentence "
+        "ends, before the token limit applies (600 is the size an external "
+        "evaluation found to raise recall on entity-dense letters). 0, the "
+        "default, keeps 510-token windows only.",
+    ] = 0
+    window_overlap_chars: Annotated[
+        int, "Overlap between consecutive character windows (default 150).",
+    ] = DEFAULT_WINDOW_OVERLAP_CHARS
     batch_size: Annotated[
         int,
         "Forward-pass batch size used both for within-input chunk batching "
@@ -164,18 +177,11 @@ class LocalDetector:
             if not text:
                 continue
             offsets = _token_char_offsets(pipe.tokenizer, text)
-            if len(offsets) <= self.chunk_tokens:
-                plan.append((input_idx, 0, text))
-                continue
-            stride = self.chunk_tokens - self.chunk_overlap_tokens
-            n_tokens = len(offsets)
-            for win_start in range(0, n_tokens, stride):
-                win_end = min(win_start + self.chunk_tokens, n_tokens)
-                char_start = offsets[win_start][0]
-                char_end = offsets[win_end - 1][1]
+            for char_start, char_end in window_ranges(
+                text, offsets, self.chunk_tokens, self.chunk_overlap_tokens,
+                self.window_chars, self.window_overlap_chars,
+            ):
                 plan.append((input_idx, char_start, text[char_start:char_end]))
-                if win_end >= n_tokens:
-                    break
 
         out: list[list[Span]] = [[] for _ in texts]
         if not plan:
@@ -238,4 +244,39 @@ def _token_char_offsets(tokenizer: Any, text: str) -> list[tuple[int, int]]:
         if a_i == 0 and b_i == 0:
             continue
         out.append((a_i, b_i))
+    return out
+
+
+def window_ranges(
+    text: str,
+    offsets: list[tuple[int, int]],
+    chunk_tokens: int,
+    overlap_tokens: int,
+    window_chars: int,
+    window_overlap_chars: int,
+) -> list[tuple[int, int]]:
+    """Character ranges to run the model on.
+
+    First the sentence-aligned character windows of :func:`plan_windows`
+    (skipped when ``window_chars`` is 0); then any window holding more than
+    ``chunk_tokens`` tokens (dense digits, emoji) is split into token windows
+    of ``chunk_tokens`` advancing by ``chunk_tokens - overlap_tokens``.
+    ``offsets`` are the token offsets of the whole ``text``.
+    """
+    out: list[tuple[int, int]] = []
+    stride = chunk_tokens - overlap_tokens
+    tok_starts = [a for a, _ in offsets]
+    for win_start_char, win_end_char in plan_windows(text, window_chars, window_overlap_chars):
+        lo = bisect_left(tok_starts, win_start_char)
+        hi = bisect_left(tok_starts, win_end_char)
+        toks = [(a, b) for a, b in offsets[lo:hi] if b <= win_end_char]
+        if len(toks) <= chunk_tokens:
+            out.append((win_start_char, win_end_char))
+            continue
+        n_tokens = len(toks)
+        for win_start in range(0, n_tokens, stride):
+            win_end = min(win_start + chunk_tokens, n_tokens)
+            out.append((toks[win_start][0], toks[win_end - 1][1]))
+            if win_end >= n_tokens:
+                break
     return out
