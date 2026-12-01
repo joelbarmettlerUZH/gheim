@@ -178,6 +178,25 @@ det = RemoteDetector(base_url="http://your-host:8080", api_key="...")
 det = default_detector()
 ```
 
+### llama.cpp
+
+`LlamaCppDetector` runs the encoder in
+[`llama-server`](https://github.com/ggml-org/llama.cpp) from a GGUF and does the
+rest client side with numpy: no torch, no transformers.
+
+```bash
+uv add "gheim[llamacpp]"   # numpy, tokenizers, huggingface_hub
+```
+
+```python
+from gheim import CompositeDetector, LlamaCppDetector
+
+det = LlamaCppDetector(base_url="http://127.0.0.1:8080")
+det = CompositeDetector(model=det)  # same regex front-end as default_detector()
+```
+
+See [serving gheim with llama.cpp](#serving-gheim-with-llamacpp) below.
+
 ## Composite detector (recommended for production)
 
 For categories where structure is verifiable by checksum (CH-IBAN, AHV,
@@ -271,6 +290,93 @@ detector = CompositeDetector(
 so it must start with a letter and contain only letters, digits and
 underscores; reuse a built-in label such as `account_number` to share its tag.
 An optional `validator` callable can reject a match, for example on a checksum.
+
+## Serving gheim with llama.cpp
+
+llama.cpp has no token-classification head, but it runs the XLM-RoBERTa encoder
+under gheim-ch-560m, and `llama-server --embeddings --pooling none` returns the
+final hidden state of every token. `LlamaCppDetector` sends token ids from the
+model's own tokenizer, so character offsets come from the same tokenizer as in
+PyTorch. It applies the 33-label head from a small sidecar file with numpy and
+then runs the same windowing, decoding (`o_bias`, default 0.5), word widening
+and merging code as `CalibratedDetector`.
+
+**1. Convert** (needs a llama.cpp checkout and the `local` extra):
+
+```bash
+uv run --with sentencepiece --with 'protobuf<5' \
+    python packages/gheim-py/scripts/convert_gguf.py \
+    --llama-cpp ~/src/llama.cpp --outdir out/ --outtype f16 --outtype q8_0
+# out/gheim-ch-560m-f16.gguf   1.1 GB
+# out/gheim-ch-560m-q8_0.gguf  603 MB
+# out/gheim-ch-560m.head.npz   138 kB  (classifier weight/bias + labels)
+```
+
+The script relabels the checkpoint as `XLMRobertaForSequenceClassification`,
+which llama.cpp's converter supports and which has the same tensor layout. The
+GGUF also stores the head and labels, but llama.cpp does not use them with
+`--pooling none`. The detector reads the head from the `.head.npz` sidecar.
+
+**2. Serve**:
+
+```bash
+llama-server -m gheim-ch-560m-q8_0.gguf --embeddings --pooling none \
+    -c 4096 -np 8 -b 4096 -ub 4096 --host 127.0.0.1 --port 8080
+# or: docker run -p 8080:8080 -v $PWD/out:/models ghcr.io/ggml-org/llama.cpp:server \
+#       -m /models/gheim-ch-560m-q8_0.gguf --embeddings --pooling none \
+#       -c 4096 -np 8 -b 4096 -ub 4096 --host 0.0.0.0 --port 8080
+```
+
+`-c` / `-np` must leave at least 512 tokens per slot. `-ub` must hold a whole
+512-token window, because an encoder input cannot be split across micro-batches.
+Set `--api-key` and pass the same key as `api_key=` (or `GHEIM_LLAMACPP_API_KEY`).
+
+**3. Detect**:
+
+```python
+from gheim import CompositeDetector, LlamaCppDetector
+
+det = CompositeDetector(model=LlamaCppDetector(
+    base_url="http://127.0.0.1:8080",
+    head="out/gheim-ch-560m.head.npz",  # default: download from the HF GGUF repo
+))
+```
+
+**Parity with PyTorch.** Measured on 425 texts: a seeded, language-stratified
+sample of the gheim-ch-pii-171k test split (de/fr/it/rm/en), plus 20 joined
+multi-window documents and 5 probes. That is 445 windows and 67k tokens,
+compared against `CalibratedDetector` fp32 on CPU
+(`scripts/llamacpp_parity.py`; raw numbers in `eval/llamacpp_parity_*.json`):
+
+| | f16 GGUF | q8_0 GGUF |
+|---|---:|---:|
+| HF tokenizer vs llama.cpp `/tokenize` (windows that differ) | 0 / 445 | 0 / 445 |
+| token argmax agreement | 99.993% | 99.956% |
+| max abs logit diff (median per-window max) | 1.36 (0.03) | 4.10 (0.22) |
+| texts with identical spans, `o_bias=0.5` | 420 / 425 | 412 / 425 |
+| texts with identical spans, `o_bias=0` | 423 / 425 | 414 / 425 |
+| strict-span F1 vs gold, `o_bias=0.5` (PyTorch: 0.754) | 0.754 | 0.757 |
+
+The differences come from borderline tokens that flip in or out of a span. Over
+this sample they do not change accuracy against the gold labels. With q8_0, the
+same text can give slightly different logits depending on which other inputs
+llama-server batches it with. f16 gave identical results batched and unbatched.
+
+**CPU speed** (same 425 texts, 16 threads each, Ryzen AI Max+ PRO 495 shared with
+other workloads, so treat the numbers as rough):
+
+| | wall time | tokens/s | memory (RSS / `podman stats`) |
+|---|---:|---:|---:|
+| PyTorch fp32, `CalibratedDetector.detect` one text at a time | 71 s | ~950 | ~2.9 GB process |
+| llama.cpp f16, `detect` one text at a time / `detect_batch` | 69 s / 67 s | ~1,000 | ~0.8 GB server |
+| llama.cpp q8_0, `detect` one text at a time / `detect_batch` | 95 s / 67 s | ~1,000 | ~1.3 GB server |
+
+On CPU, llama.cpp is about as fast as PyTorch here, not faster. Its advantages
+are the deployment: no torch on the client, a 600 MB model file, and a
+standard `llama-server` that can share a box (or a GPU) with your other GGUFs.
+The client holds the HF tokenizer (~300 MB) and receives hidden states as JSON
+(1024 floats per token), about 10 MB per 512-token window. Peak client memory
+was ~1.5 GB with `batch_size=8`; lower `batch_size` to reduce it.
 
 ## LiteLLM proxy plugin
 

@@ -1,0 +1,405 @@
+{
+  "n_texts": 425,
+  "n_windows": 445,
+  "n_long_texts": 20,
+  "total_chars": 236916,
+  "total_window_tokens": 67465,
+  "torch_threads": 16,
+  "torch_fp32_sequential_o0.0_s": 74.26725167100085,
+  "torch_o0.0_strict_f1_vs_gold": 0.7508771929824561,
+  "torch_fp32_sequential_o0.5_s": 71.35695045399189,
+  "torch_o0.5_strict_f1_vs_gold": 0.7540229885057471,
+  "tokenizers_vs_transformers_mismatched_windows": 0,
+  "llama_tokenize_vs_hf_mismatched_windows": 0,
+  "max_abs_logit_diff": 1.3572447299957275,
+  "median_window_max_abs_logit_diff": 0.029115676879882812,
+  "token_argmax_agreement": 0.9999258874972208,
+  "llama_sequential_o0.0_s": 75.72370680700988,
+  "llama_batched_o0.0_s": 66.54075108400139,
+  "o0.0_identical_span_lists": "423/425",
+  "o0.0_batch_equals_sequential": true,
+  "o0.0_span_agreement_jaccard": 0.9977711738484398,
+  "o0.0_strict_f1_vs_gold": 0.75,
+  "o0.0_differing": [
+    {
+      "id": "/fineweb-2-swissfilter-quality_10-filterrobots/filtered/03642.jsonl.gz/2102#2",
+      "torch": [],
+      "llama": [
+        [
+          155,
+          164,
+          "private_person"
+        ],
+        [
+          393,
+          401,
+          "private_person"
+        ]
+      ]
+    },
+    {
+      "id": "/fineweb-2-swissfilter-quality_10-filterrobots/filtered/07015.jsonl.gz/99#82",
+      "torch": [
+        [
+          87,
+          116,
+          "private_url"
+        ],
+        [
+          119,
+          132,
+          "private_person"
+        ],
+        [
+          147,
+          169,
+          "private_url"
+        ],
+        [
+          202,
+          219,
+          "private_person"
+        ],
+        [
+          232,
+          281,
+          "private_url"
+        ],
+        [
+          284,
+          296,
+          "private_person"
+        ],
+        [
+          385,
+          405,
+          "private_url"
+        ],
+        [
+          469,
+          492,
+          "private_date"
+        ],
+        [
+          495,
+          512,
+          "private_person"
+        ],
+        [
+          631,
+          652,
+          "private_date"
+        ],
+        [
+          662,
+          679,
+          "private_person"
+        ],
+        [
+          754,
+          768,
+          "private_person"
+        ]
+      ],
+      "llama": [
+        [
+          87,
+          116,
+          "private_url"
+        ],
+        [
+          119,
+          132,
+          "private_person"
+        ],
+        [
+          147,
+          169,
+          "private_url"
+        ],
+        [
+          202,
+          219,
+          "private_person"
+        ],
+        [
+          232,
+          281,
+          "private_url"
+        ],
+        [
+          284,
+          296,
+          "private_person"
+        ],
+        [
+          385,
+          405,
+          "private_url"
+        ],
+        [
+          437,
+          440,
+          "private_date"
+        ],
+        [
+          469,
+          492,
+          "private_date"
+        ],
+        [
+          495,
+          512,
+          "private_person"
+        ],
+        [
+          631,
+          652,
+          "private_date"
+        ],
+        [
+          662,
+          679,
+          "private_person"
+        ],
+        [
+          754,
+          768,
+          "private_person"
+        ]
+      ]
+    }
+  ],
+  "llama_sequential_o0.5_s": 68.58213383800467,
+  "llama_batched_o0.5_s": 66.71987541799899,
+  "o0.5_identical_span_lists": "420/425",
+  "o0.5_batch_equals_sequential": true,
+  "o0.5_span_agreement_jaccard": 0.994256999282125,
+  "o0.5_strict_f1_vs_gold": 0.7542113323124043,
+  "o0.5_differing": [
+    {
+      "id": "/fineweb-2-swissfilter-quality_10-filterrobots/filtered/03642.jsonl.gz/2102#2",
+      "torch": [
+        [
+          61,
+          70,
+          "private_person"
+        ],
+        [
+          148,
+          164,
+          "private_person"
+        ],
+        [
+          175,
+          183,
+          "private_person"
+        ],
+        [
+          307,
+          319,
+          "private_person"
+        ],
+        [
+          389,
+          401,
+          "private_person"
+        ]
+      ],
+      "llama": [
+        [
+          53,
+          70,
+          "private_person"
+        ],
+        [
+          148,
+          164,
+          "private_person"
+        ],
+        [
+          175,
+          183,
+          "private_person"
+        ],
+        [
+          307,
+          319,
+          "private_person"
+        ],
+        [
+          389,
+          401,
+          "private_person"
+        ]
+      ]
+    },
+    {
+      "id": "/fineweb-2-swissfilter-quality_10-filterrobots/filtered/01200.jsonl.gz/499#4",
+      "torch": [],
+      "llama": [
+        [
+          412,
+          416,
+          "private_person"
+        ]
+      ]
+    },
+    {
+      "id": "008d93e2-65c5-402f-949d-e375ac893d1e#300",
+      "torch": [
+        [
+          25,
+          37,
+          "private_person"
+        ],
+        [
+          141,
+          155,
+          "private_date"
+        ],
+        [
+          267,
+          276,
+          "private_person"
+        ],
+        [
+          278,
+          291,
+          "private_address"
+        ],
+        [
+          293,
+          308,
+          "private_address"
+        ],
+        [
+          310,
+          323,
+          "private_phone"
+        ],
+        [
+          326,
+          339,
+          "private_phone"
+        ],
+        [
+          409,
+          422,
+          "private_person"
+        ],
+        [
+          424,
+          443,
+          "private_address"
+        ],
+        [
+          445,
+          458,
+          "private_phone"
+        ],
+        [
+          461,
+          474,
+          "private_phone"
+        ]
+      ],
+      "llama": [
+        [
+          25,
+          37,
+          "private_person"
+        ],
+        [
+          141,
+          155,
+          "private_date"
+        ],
+        [
+          267,
+          276,
+          "private_person"
+        ],
+        [
+          278,
+          308,
+          "private_address"
+        ],
+        [
+          310,
+          323,
+          "private_phone"
+        ],
+        [
+          326,
+          339,
+          "private_phone"
+        ],
+        [
+          409,
+          422,
+          "private_person"
+        ],
+        [
+          424,
+          443,
+          "private_address"
+        ],
+        [
+          445,
+          458,
+          "private_phone"
+        ],
+        [
+          461,
+          474,
+          "private_phone"
+        ]
+      ]
+    },
+    {
+      "id": "rm_quotidiana.101631#0",
+      "torch": [
+        [
+          376,
+          382,
+          "private_address"
+        ]
+      ],
+      "llama": [
+        [
+          215,
+          219,
+          "private_date"
+        ],
+        [
+          376,
+          382,
+          "private_address"
+        ]
+      ]
+    },
+    {
+      "id": "<urn:uuid:3e616954-78b7-49e2-beec-9abbf1d9b88d>#0",
+      "torch": [
+        [
+          218,
+          222,
+          "private_address"
+        ]
+      ],
+      "llama": [
+        [
+          126,
+          131,
+          "private_person"
+        ],
+        [
+          218,
+          222,
+          "private_address"
+        ]
+      ]
+    }
+  ]
+}

@@ -114,6 +114,14 @@ det = RemoteDetector(base_url="http://your-host:8080", api_key="your-key")
 Model weights are baked into the image, `HF_HUB_OFFLINE=1` at runtime;
 works in air-gapped environments. See the [server README](server/README.md).
 
+### Serve the model with llama.cpp
+
+The encoder also runs in `llama-server` from a GGUF (f16 or q8_0), with
+`gheim.LlamaCppDetector` applying the classification head client side with
+numpy (no torch). See
+[serving gheim with llama.cpp](packages/gheim-py/README.md#serving-gheim-with-llamacpp)
+for conversion, server flags, parity and speed numbers.
+
 ## The Swiss-tuned model
 
 `joelbarmettler/gheim-ch-560m` is the default detector when running locally:

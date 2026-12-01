@@ -29,7 +29,8 @@ import threading
 from dataclasses import dataclass, field
 from typing import Annotated, Any
 
-from .base import Span, snap_to_words, trim_span
+from ._tokcls import decode_logits, dedupe_spans, window_char_ranges
+from .base import Span, snap_to_words
 from .local import _DEFAULT_CHUNK_TOKENS, _DEFAULT_OVERLAP_TOKENS, DEFAULT_MODEL
 
 
@@ -141,46 +142,23 @@ class CalibratedDetector:
         chunking is a no-op; for longer ones we slide the window with
         overlap and reproject offsets back to the original text.
         """
-
-        # Tokenize the whole input once with offsets so we know per-token
-        # positions in the ORIGINAL text. We never feed this single tokenization
-        # to the model — instead we re-encode each window separately because
-        # the model expects [CLS]/[SEP] and a length ≤ chunk_tokens + 2.
-        full_enc = self._tokenizer(
+        # Tokenize the whole input once to plan the windows; each window is
+        # re-encoded on its own because the model expects [CLS]/[SEP].
+        offsets_full = self._tokenizer(
             text, return_offsets_mapping=True,
             add_special_tokens=False, truncation=False,
+        )["offset_mapping"]
+        ranges = window_char_ranges(
+            offsets_full, len(text), self.chunk_tokens, self.chunk_overlap_tokens,
         )
-        offsets_full = full_enc["offset_mapping"]
-        n_tokens = len(offsets_full)
-
-        if n_tokens <= self.chunk_tokens:
-            # Single-window fast path.
-            return self._detect_window(text, char_offset=0)
-
-        # Sliding window: stride = chunk - overlap.
-        stride = max(1, self.chunk_tokens - self.chunk_overlap_tokens)
-        seen: set[tuple[int, int, str]] = set()
-        out: list[Span] = []
-        for win_start in range(0, n_tokens, stride):
-            win_end = min(win_start + self.chunk_tokens, n_tokens)
-            char_start = offsets_full[win_start][0]
-            char_end = offsets_full[win_end - 1][1]
-            sub = text[char_start:char_end]
-            for sp in self._detect_window(sub, char_offset=char_start):
-                key = (sp.start, sp.end, sp.label)
-                if key in seen:
-                    continue
-                seen.add(key)
-                out.append(sp)
-            if win_end >= n_tokens:
-                break
-        out.sort(key=lambda s: (s.start, s.end))
-        return out
+        return dedupe_spans(
+            self._detect_window(text[a:b], char_offset=a) for a, b in ranges
+        )
 
     def _detect_window(self, text: str, char_offset: int) -> list[Span]:
-        """Single forward pass on `text`, applying o_bias to the O logit
-        before argmax. char_offset shifts emitted spans into the original
-        text coordinate frame (used by chunked inference)."""
+        """Single forward pass on `text`; decoding (o_bias, argmax, span
+        grouping) is shared with the other backends in ``_tokcls``.
+        char_offset shifts emitted spans into the original text frame."""
         import torch  # noqa: PLC0415
 
         enc = self._tokenizer(
@@ -190,59 +168,9 @@ class CalibratedDetector:
         offsets = enc.pop("offset_mapping")[0].tolist()
         enc = {k: v.to(self._device) for k, v in enc.items()}
         with torch.no_grad():
-            logits = self._model(**enc).logits[0].cpu()
-        # The calibration knob: subtract o_bias from O class logit.
-        if self.o_bias != 0.0:
-            logits[:, self._o_id] -= float(self.o_bias)
-        pred_ids = logits.argmax(dim=-1).tolist()
-        # Probability of the chosen class at each token, from the same
-        # (biased) logits the argmax used, so a span's score agrees with
-        # the decision that produced it.
-        token_probs = logits.softmax(dim=-1).max(dim=-1).values.tolist()
-
-        # BIO aggregation: collapse contiguous same-category tokens into
-        # one span. This mirrors transformers' "simple" aggregation but
-        # without the post-softmax pruning that the pipeline does. The
-        # span score is the mean token probability, as in "simple".
-        spans: list[Span] = []
-        cur_start, cur_end, cur_cat = None, None, None
-        cur_probs: list[float] = []
-        for (s, e), pid, prob in zip(offsets, pred_ids, token_probs, strict=True):
-            if s == e:  # special token (CLS, SEP, pad)
-                continue
-            lab = self._id2label[int(pid)]
-            cat = None if lab == "O" else lab.split("-", 1)[1]
-            if cat == cur_cat and cat is not None:
-                cur_end = e
-                cur_probs.append(prob)
-            else:
-                if cur_cat is not None:
-                    span = self._make_span(text, cur_start, cur_end, cur_cat,
-                                           char_offset, cur_probs)
-                    if span is not None:
-                        spans.append(span)
-                cur_start, cur_end, cur_cat = s, e, cat
-                cur_probs = [prob]
-        if cur_cat is not None:
-            span = self._make_span(text, cur_start, cur_end, cur_cat,
-                                   char_offset, cur_probs)
-            if span is not None:
-                spans.append(span)
-        return spans
-
-    def _make_span(
-        self, text: str, start: int, end: int, label: str, char_offset: int,
-        probs: list[float],
-    ) -> Span | None:
-        if self.trim_whitespace:
-            trimmed = trim_span(text, start, end)
-            if trimmed is None:
-                return None  # whitespace-only span
-            start, end = trimmed
-        return Span(
-            start=start + char_offset,
-            end=end + char_offset,
-            label=label,
-            text=text[start:end],
-            score=sum(probs) / len(probs),
+            logits = self._model(**enc).logits[0].float().cpu().numpy()
+        return decode_logits(
+            text, logits, offsets, self._id2label,
+            o_id=self._o_id, o_bias=self.o_bias,
+            trim_whitespace=self.trim_whitespace, char_offset=char_offset,
         )

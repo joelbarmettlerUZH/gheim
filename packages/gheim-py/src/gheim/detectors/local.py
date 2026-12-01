@@ -5,6 +5,7 @@ import threading
 from dataclasses import dataclass, field
 from typing import Annotated, Any
 
+from ._tokcls import window_char_ranges
 from .base import Span, snap_to_words, trim_span
 
 DEFAULT_MODEL = "joelbarmettler/gheim-ch-560m"
@@ -164,18 +165,10 @@ class LocalDetector:
             if not text:
                 continue
             offsets = _token_char_offsets(pipe.tokenizer, text)
-            if len(offsets) <= self.chunk_tokens:
-                plan.append((input_idx, 0, text))
-                continue
-            stride = self.chunk_tokens - self.chunk_overlap_tokens
-            n_tokens = len(offsets)
-            for win_start in range(0, n_tokens, stride):
-                win_end = min(win_start + self.chunk_tokens, n_tokens)
-                char_start = offsets[win_start][0]
-                char_end = offsets[win_end - 1][1]
-                plan.append((input_idx, char_start, text[char_start:char_end]))
-                if win_end >= n_tokens:
-                    break
+            for a, b in window_char_ranges(
+                offsets, len(text), self.chunk_tokens, self.chunk_overlap_tokens,
+            ):
+                plan.append((input_idx, a, text[a:b]))
 
         out: list[list[Span]] = [[] for _ in texts]
         if not plan:

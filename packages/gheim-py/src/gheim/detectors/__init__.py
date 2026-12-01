@@ -1,6 +1,7 @@
 from .base import Detector, Span
 from .calibrated import CalibratedDetector
 from .composite import CompositeDetector, CustomPattern
+from .llamacpp import LlamaCppDetector
 from .local import LocalDetector
 from .remote import RemoteDetector
 
@@ -9,6 +10,7 @@ __all__ = [
     "CompositeDetector",
     "CustomPattern",
     "Detector",
+    "LlamaCppDetector",
     "LocalDetector",
     "RemoteDetector",
     "Span",
