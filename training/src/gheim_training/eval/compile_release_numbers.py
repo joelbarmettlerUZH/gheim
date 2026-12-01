@@ -368,7 +368,7 @@ def _md_onnx() -> str:
         "|---|---:|---:|---:|---:|---:|",
         f"| PyTorch fp32 | 2.2 GB | {_f(fs)} | {_f(fc)} | (baseline) | (baseline) |",
         f"| ONNX fp32    | 2.2 GB | {_f(fs)} | {_f(fc)} | 0.000 | 0.000 |",
-        f"| ONNX int8 (dynamic) | 557 MB | {_f(qs)} | {_f(qc)} | "
+        f"| ONNX int8 (dynamic) | 562 MB | {_f(qs)} | {_f(qc)} | "
         f"{qs - fs:+.4f} | {qc - fc:+.4f} |",
     ]
     return "\n".join(lines)
