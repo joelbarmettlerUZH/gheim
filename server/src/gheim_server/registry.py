@@ -6,6 +6,9 @@ import threading
 from typing import Any
 
 DEFAULT_MODEL = os.getenv("GHEIM_DEFAULT_MODEL", "joelbarmettler/gheim-ch-560m")
+# Opt-in sentence-aligned character windows (see gheim.LocalDetector.window_chars);
+# 0 keeps the default 510-token windows.
+WINDOW_CHARS = int(os.getenv("GHEIM_WINDOW_CHARS", "0") or 0)
 ALLOWED_MODELS = {
     m.strip() for m in os.getenv("GHEIM_ALLOWED_MODELS", DEFAULT_MODEL).split(",") if m.strip()
 }
@@ -43,7 +46,7 @@ class ModelRegistry:
 
         # Weights load on the first detect() call (thread-safe); device "auto"
         # picks CUDA when available, else CPU.
-        return LocalDetector(model_id=model_id, device="auto")
+        return LocalDetector(model_id=model_id, device="auto", window_chars=WINDOW_CHARS)
 
     def warmup(self) -> None:
         """Pre-load the default model so the first request is fast."""

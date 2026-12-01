@@ -29,8 +29,9 @@ import threading
 from dataclasses import dataclass, field
 from typing import Annotated, Any
 
+from ._windows import DEFAULT_WINDOW_OVERLAP_CHARS
 from .base import Span, snap_to_words, trim_span
-from .local import _DEFAULT_CHUNK_TOKENS, _DEFAULT_OVERLAP_TOKENS, DEFAULT_MODEL
+from .local import _DEFAULT_CHUNK_TOKENS, _DEFAULT_OVERLAP_TOKENS, DEFAULT_MODEL, window_ranges
 
 
 @dataclass
@@ -76,6 +77,14 @@ class CalibratedDetector:
     chunk_overlap_tokens: Annotated[
         int, "Token overlap between consecutive windows. Default 32.",
     ] = _DEFAULT_OVERLAP_TOKENS
+    window_chars: Annotated[
+        int,
+        "Opt-in sentence-aligned character windows (see LocalDetector.window_chars). "
+        "0, the default, keeps 510-token windows only.",
+    ] = 0
+    window_overlap_chars: Annotated[
+        int, "Overlap between consecutive character windows (default 150).",
+    ] = DEFAULT_WINDOW_OVERLAP_CHARS
     batch_size: Annotated[
         int, "Forward-pass batch size for the chunked + multi-input path.",
     ] = 8
@@ -150,21 +159,17 @@ class CalibratedDetector:
             text, return_offsets_mapping=True,
             add_special_tokens=False, truncation=False,
         )
-        offsets_full = full_enc["offset_mapping"]
-        n_tokens = len(offsets_full)
-
-        if n_tokens <= self.chunk_tokens:
-            # Single-window fast path.
+        offsets_full = [(int(a), int(b)) for a, b in full_enc["offset_mapping"]]
+        windows = window_ranges(
+            text, offsets_full, self.chunk_tokens, self.chunk_overlap_tokens,
+            self.window_chars, self.window_overlap_chars,
+        )
+        if windows == [(0, len(text))]:
             return self._detect_window(text, char_offset=0)
 
-        # Sliding window: stride = chunk - overlap.
-        stride = max(1, self.chunk_tokens - self.chunk_overlap_tokens)
         seen: set[tuple[int, int, str]] = set()
         out: list[Span] = []
-        for win_start in range(0, n_tokens, stride):
-            win_end = min(win_start + self.chunk_tokens, n_tokens)
-            char_start = offsets_full[win_start][0]
-            char_end = offsets_full[win_end - 1][1]
+        for char_start, char_end in windows:
             sub = text[char_start:char_end]
             for sp in self._detect_window(sub, char_offset=char_start):
                 key = (sp.start, sp.end, sp.label)
@@ -172,8 +177,6 @@ class CalibratedDetector:
                     continue
                 seen.add(key)
                 out.append(sp)
-            if win_end >= n_tokens:
-                break
         out.sort(key=lambda s: (s.start, s.end))
         return out
 

@@ -1,0 +1,3004 @@
+{
+ "_comment": "Recorded from gheim-server 0.1.2 (joelbarmettler/gheim-ch-560m) on 2026-12-01. Synthetic text, made-up names. 'whole' = spans for the whole text; 'windows' = plan_windows(text, 600, 150) and the spans the server returned for each window text (offsets relative to the window, code points). Used to pin the opt-in sentence-aligned window plan and the merge of per-window spans.",
+ "text": "Grüezi mitenand, ich bi d Anouk Steiner und wohne sit em 11.3.1975 a de Hauptgasse 1 z Emmenbrücke. Mis Natel isch 076 798 86 22, aber am Abig erreichet ihr au min Maa Corinne uf em gliiche Nummer. Mir hend e Frag zum Sperrgut wo de Arnold vo vis-à-vis immer vor üsi Garage stellt.\nBonjour, je suis Basil Mathis, j'habite Mühlerain 12, 8001 Zürich depuis le 24.11.1961. Mon voisin Severin Steiner me dit qu'il faut s'inscrire pour la déchetterie. Vous pouvez me rappeler au 076 283 94 84 entre midi et deux, merci.\nBonjour, je suis Ladina Gubler, j'habite Schulstrasse 17, 3011 Bern depuis le 2.5.1971. Mon voisin Elena Vögeli me dit qu'il faut s'inscrire pour la déchetterie. Vous pouvez me rappeler au 078 518 44 81 entre midi et deux, merci.\nHello, my name is Timo Bernasconi, I moved to Bahnhofstrasse 35, 6020 Emmenbrücke on 20.3.1985. My landlord Matteo Zürcher told me to register at the Einwohnerkontrolle. Please call me on 076 535 66 64 if anything is missing.\nBonjour, je suis Giulia Odermatt, j'habite Schulstrasse 28, 6020 Emmenbrücke depuis le 12.11.1966. Mon voisin Lea Tschudi me dit qu'il faut s'inscrire pour la déchetterie. Vous pouvez me rappeler au 078 130 76 51 entre midi et deux, merci.\nGrüezi mitenand, ich bi d Cyrill Vögeli und wohne sit em 17.5.1962 a de Seeweg 60 z Lausanne. Mis Natel isch 077 547 43 42, aber am Abig erreichet ihr au min Maa Urs uf em gliiche Nummer. Mir hend e Frag zum Sperrgut wo de Fässler vo vis-à-vis immer vor üsi Garage stellt.\nBuongiorno, mi chiamo Romy Rossetti e abito in Rosenweg 10 a Bern. Mia figlia Ladina è nata il 4.2.1982 e vorrei iscriverla all'asilo. Il mio numero è 079 111 71 65; mio cognato Arnold può anche rispondere.\nGrüezi mitenand, ich bi d Severin Wenger und wohne sit em 21.4.1979 a de Lindenhofweg 71 z Zürich. Mis Natel isch 078 682 65 46, aber am Abig erreichet ihr au min Maa Jonas uf em gliiche Nummer. Mir hend e Frag zum Sperrgut wo de Steiner vo vis-à-vis immer vor üsi Garage stellt.\nBonjour, je suis Jael Hug, j'habite Gartenweg 11, 3011 Bern depuis le 9.2.1976. Mon voisin Mirjam Vögeli me dit qu'il faut s'inscrire pour la déchetterie. Vous pouvez me rappeler au 076 368 64 22 entre midi et deux, merci.\nGrüezi mitenand, ich bi d Nils Gisler und wohne sit em 7.7.2002 a de Kirchweg 53 z Basel. Mis Natel isch 077 357 70 96, aber am Abig erreichet ihr au min Maa Cyrill uf em gliiche Nummer. Mir hend e Frag zum Sperrgut wo de Zürcher vo vis-à-vis immer vor üsi Garage stellt.\nGrüezi mitenand, ich bi d Lea Zürcher und wohne sit em 14.2.1979 a de Dorfstrasse 18 z Emmenbrücke. Mis Natel isch 079 241 77 84, aber am Abig erreichet ihr au min Maa Noemi uf em gliiche Nummer. Mir hend e Frag zum Sperrgut wo de Tschudi vo vis-à-vis immer vor üsi Garage stellt.\nBuongiorno, mi chiamo Marco Lüthold e abito in Mühlerain 62 a St. Gallen. Mia figlia Gian è nata il 16.7.1967 e vorrei iscriverla all'asilo. Il mio numero è 079 312 77 95; mio cognato Fässler può anche rispondere.\nGrüezi mitenand, ich bi d Sina Ritz und wohne sit em 14.10.1973 a de Mühlerain 47 z Emmenbrücke. Mis Natel isch 078 613 23 15, aber am Abig erreichet ihr au min Maa Jael uf em gliiche Nummer. Mir hend e Frag zum Sperrgut wo de Arnold vo vis-à-vis immer vor üsi Garage stellt.\nGrüezi mitenand, ich bi d Jonas Furrer und wohne sit em 23.10.1987 a de Gartenweg 6 z Bern. Mis Natel isch 079 114 34 49, aber am Abig erreichet ihr au min Maa Reto uf em gliiche Nummer. Mir hend e Frag zum Sperrgut wo de Steiner vo vis-à-vis immer vor üsi Garage stellt.\nBuongiorno, mi chiamo Chiara Brändli e abito in Schulstrasse 75 a Emmenbrücke. Mia figlia Anouk è nata il 4.11.1965 e vorrei iscriverla all'asilo. Il mio numero è 076 245 10 41; mio cognato Vögeli può anche rispondere.\nHello, my name is Luca Tschudi, I moved to Dorfstrasse 81, 8001 Zürich on 1.12.1950. My landlord Marco Zürcher told me to register at the Einwohnerkontrolle. Please call me on 079 536 73 41 if anything is missing.\nBonjour, je suis Noemi Imhof, j'habite Mühlerain 27, 8001 Zürich depuis le 27.1.1966. Mon voisin Selina Tschudi me dit qu'il faut s'inscrire pour la déchetterie. Vous pouvez me rappeler au 077 573 82 60 entre midi et deux, merci.\nHello, my name is Fabian Kälin, I moved to Lindenhofweg 11, 9000 St. Gallen on 12.7.1980. My landlord Timo Fässler told me to register at the Einwohnerkontrolle. Please call me on 079 648 83 54 if anything is missing.\nHello, my name is Elena Hächler, I moved to Hauptgasse 5, 7000 Chur on 6.10.1972. My landlord Chiara Arnold told me to register at the Einwohnerkontrolle. Please call me on 079 240 67 96 if anything is missing.\nBuongiorno, mi chiamo Reto Meierhans e abito in Kirchweg 90 a Chur. Mia figlia Pascal è nata il 6.8.1959 e vorrei iscriverla all'asilo. Il mio numero è 079 706 97 69; mio cognato Steiner può anche rispondere.\nHello, my name is Nadia Fässler, I moved to Mühlerain 77, 6020 Emmenbrücke on 9.1.1959. My landlord Romy Vögeli told me to register at the Einwohnerkontrolle. Please call me on 076 325 61 80 if anything is missing.\nBonjour, je suis Urs Zgraggen, j'habite Lindenhofweg 78, 4051 Basel depuis le 8.10.1981. Mon voisin Fabian Zürcher me dit qu'il faut s'inscrire pour la déchetterie. Vous pouvez me rappeler au 077 842 29 11 entre midi et deux, merci.\nGrüezi mitenand, ich bi d Selina Planta und wohne sit em 6.7.1967 a de Seeweg 20 z Lugano. Mis Natel isch 076 749 81 79, aber am Abig erreichet ihr au min Maa Flurina uf em gliiche Nummer. Mir hend e Frag zum Sperrgut wo de Tschudi vo vis-à-vis immer vor üsi Garage stellt.\nBuongiorno, mi chiamo Dario Pfister e abito in Seeweg 89 a Lausanne. Mia figlia Nils è nata il 18.2.1995 e vorrei iscriverla all'asilo. Il mio numero è 078 931 78 36; mio cognato Fässler può anche rispondere.\nBuongiorno, mi chiamo Mirjam Casutt e abito in Schulstrasse 55 a St. Gallen. Mia figlia Nadia è nata il 10.7.1976 e vorrei iscriverla all'asilo. Il mio numero è 077 765 50 83; mio cognato Arnold può anche rispondere.\nHello, my name is Pascal Arnold, I moved to Kirchweg 71, 6020 Emmenbrücke on 8.2.2004. My landlord Basil Steiner told me to register at the Einwohnerkontrolle. Please call me on 078 751 51 70 if anything is missing.",
+ "gold": [
+  {
+   "label": "private_person",
+   "text": "Anouk Steiner"
+  },
+  {
+   "label": "private_person",
+   "text": "Corinne"
+  },
+  {
+   "label": "private_person",
+   "text": "Arnold"
+  },
+  {
+   "label": "private_address",
+   "text": "Hauptgasse 1"
+  },
+  {
+   "label": "private_phone",
+   "text": "076 798 86 22"
+  },
+  {
+   "label": "private_date",
+   "text": "11.3.1975"
+  },
+  {
+   "label": "private_person",
+   "text": "Basil Mathis"
+  },
+  {
+   "label": "private_person",
+   "text": "Severin Steiner"
+  },
+  {
+   "label": "private_address",
+   "text": "Mühlerain 12"
+  },
+  {
+   "label": "private_phone",
+   "text": "076 283 94 84"
+  },
+  {
+   "label": "private_date",
+   "text": "24.11.1961"
+  },
+  {
+   "label": "private_person",
+   "text": "Ladina Gubler"
+  },
+  {
+   "label": "private_person",
+   "text": "Elena Vögeli"
+  },
+  {
+   "label": "private_address",
+   "text": "Schulstrasse 17"
+  },
+  {
+   "label": "private_phone",
+   "text": "078 518 44 81"
+  },
+  {
+   "label": "private_date",
+   "text": "2.5.1971"
+  },
+  {
+   "label": "private_person",
+   "text": "Timo Bernasconi"
+  },
+  {
+   "label": "private_person",
+   "text": "Matteo Zürcher"
+  },
+  {
+   "label": "private_address",
+   "text": "Bahnhofstrasse 35"
+  },
+  {
+   "label": "private_phone",
+   "text": "076 535 66 64"
+  },
+  {
+   "label": "private_date",
+   "text": "20.3.1985"
+  },
+  {
+   "label": "private_person",
+   "text": "Giulia Odermatt"
+  },
+  {
+   "label": "private_person",
+   "text": "Lea Tschudi"
+  },
+  {
+   "label": "private_address",
+   "text": "Schulstrasse 28"
+  },
+  {
+   "label": "private_phone",
+   "text": "078 130 76 51"
+  },
+  {
+   "label": "private_date",
+   "text": "12.11.1966"
+  },
+  {
+   "label": "private_person",
+   "text": "Cyrill Vögeli"
+  },
+  {
+   "label": "private_person",
+   "text": "Urs"
+  },
+  {
+   "label": "private_person",
+   "text": "Fässler"
+  },
+  {
+   "label": "private_address",
+   "text": "Seeweg 60"
+  },
+  {
+   "label": "private_phone",
+   "text": "077 547 43 42"
+  },
+  {
+   "label": "private_date",
+   "text": "17.5.1962"
+  },
+  {
+   "label": "private_person",
+   "text": "Romy Rossetti"
+  },
+  {
+   "label": "private_person",
+   "text": "Ladina"
+  },
+  {
+   "label": "private_person",
+   "text": "Arnold"
+  },
+  {
+   "label": "private_address",
+   "text": "Rosenweg 10"
+  },
+  {
+   "label": "private_phone",
+   "text": "079 111 71 65"
+  },
+  {
+   "label": "private_date",
+   "text": "4.2.1982"
+  },
+  {
+   "label": "private_person",
+   "text": "Severin Wenger"
+  },
+  {
+   "label": "private_person",
+   "text": "Jonas"
+  },
+  {
+   "label": "private_person",
+   "text": "Steiner"
+  },
+  {
+   "label": "private_address",
+   "text": "Lindenhofweg 71"
+  },
+  {
+   "label": "private_phone",
+   "text": "078 682 65 46"
+  },
+  {
+   "label": "private_date",
+   "text": "21.4.1979"
+  },
+  {
+   "label": "private_person",
+   "text": "Jael Hug"
+  },
+  {
+   "label": "private_person",
+   "text": "Mirjam Vögeli"
+  },
+  {
+   "label": "private_address",
+   "text": "Gartenweg 11"
+  },
+  {
+   "label": "private_phone",
+   "text": "076 368 64 22"
+  },
+  {
+   "label": "private_date",
+   "text": "9.2.1976"
+  },
+  {
+   "label": "private_person",
+   "text": "Nils Gisler"
+  },
+  {
+   "label": "private_person",
+   "text": "Cyrill"
+  },
+  {
+   "label": "private_person",
+   "text": "Zürcher"
+  },
+  {
+   "label": "private_address",
+   "text": "Kirchweg 53"
+  },
+  {
+   "label": "private_phone",
+   "text": "077 357 70 96"
+  },
+  {
+   "label": "private_date",
+   "text": "7.7.2002"
+  },
+  {
+   "label": "private_person",
+   "text": "Lea Zürcher"
+  },
+  {
+   "label": "private_person",
+   "text": "Noemi"
+  },
+  {
+   "label": "private_person",
+   "text": "Tschudi"
+  },
+  {
+   "label": "private_address",
+   "text": "Dorfstrasse 18"
+  },
+  {
+   "label": "private_phone",
+   "text": "079 241 77 84"
+  },
+  {
+   "label": "private_date",
+   "text": "14.2.1979"
+  },
+  {
+   "label": "private_person",
+   "text": "Marco Lüthold"
+  },
+  {
+   "label": "private_person",
+   "text": "Gian"
+  },
+  {
+   "label": "private_person",
+   "text": "Fässler"
+  },
+  {
+   "label": "private_address",
+   "text": "Mühlerain 62"
+  },
+  {
+   "label": "private_phone",
+   "text": "079 312 77 95"
+  },
+  {
+   "label": "private_date",
+   "text": "16.7.1967"
+  },
+  {
+   "label": "private_person",
+   "text": "Sina Ritz"
+  },
+  {
+   "label": "private_person",
+   "text": "Jael"
+  },
+  {
+   "label": "private_person",
+   "text": "Arnold"
+  },
+  {
+   "label": "private_address",
+   "text": "Mühlerain 47"
+  },
+  {
+   "label": "private_phone",
+   "text": "078 613 23 15"
+  },
+  {
+   "label": "private_date",
+   "text": "14.10.1973"
+  },
+  {
+   "label": "private_person",
+   "text": "Jonas Furrer"
+  },
+  {
+   "label": "private_person",
+   "text": "Reto"
+  },
+  {
+   "label": "private_person",
+   "text": "Steiner"
+  },
+  {
+   "label": "private_address",
+   "text": "Gartenweg 6"
+  },
+  {
+   "label": "private_phone",
+   "text": "079 114 34 49"
+  },
+  {
+   "label": "private_date",
+   "text": "23.10.1987"
+  },
+  {
+   "label": "private_person",
+   "text": "Chiara Brändli"
+  },
+  {
+   "label": "private_person",
+   "text": "Anouk"
+  },
+  {
+   "label": "private_person",
+   "text": "Vögeli"
+  },
+  {
+   "label": "private_address",
+   "text": "Schulstrasse 75"
+  },
+  {
+   "label": "private_phone",
+   "text": "076 245 10 41"
+  },
+  {
+   "label": "private_date",
+   "text": "4.11.1965"
+  },
+  {
+   "label": "private_person",
+   "text": "Luca Tschudi"
+  },
+  {
+   "label": "private_person",
+   "text": "Marco Zürcher"
+  },
+  {
+   "label": "private_address",
+   "text": "Dorfstrasse 81"
+  },
+  {
+   "label": "private_phone",
+   "text": "079 536 73 41"
+  },
+  {
+   "label": "private_date",
+   "text": "1.12.1950"
+  },
+  {
+   "label": "private_person",
+   "text": "Noemi Imhof"
+  },
+  {
+   "label": "private_person",
+   "text": "Selina Tschudi"
+  },
+  {
+   "label": "private_address",
+   "text": "Mühlerain 27"
+  },
+  {
+   "label": "private_phone",
+   "text": "077 573 82 60"
+  },
+  {
+   "label": "private_date",
+   "text": "27.1.1966"
+  },
+  {
+   "label": "private_person",
+   "text": "Fabian Kälin"
+  },
+  {
+   "label": "private_person",
+   "text": "Timo Fässler"
+  },
+  {
+   "label": "private_address",
+   "text": "Lindenhofweg 11"
+  },
+  {
+   "label": "private_phone",
+   "text": "079 648 83 54"
+  },
+  {
+   "label": "private_date",
+   "text": "12.7.1980"
+  },
+  {
+   "label": "private_person",
+   "text": "Elena Hächler"
+  },
+  {
+   "label": "private_person",
+   "text": "Chiara Arnold"
+  },
+  {
+   "label": "private_address",
+   "text": "Hauptgasse 5"
+  },
+  {
+   "label": "private_phone",
+   "text": "079 240 67 96"
+  },
+  {
+   "label": "private_date",
+   "text": "6.10.1972"
+  },
+  {
+   "label": "private_person",
+   "text": "Reto Meierhans"
+  },
+  {
+   "label": "private_person",
+   "text": "Pascal"
+  },
+  {
+   "label": "private_person",
+   "text": "Steiner"
+  },
+  {
+   "label": "private_address",
+   "text": "Kirchweg 90"
+  },
+  {
+   "label": "private_phone",
+   "text": "079 706 97 69"
+  },
+  {
+   "label": "private_date",
+   "text": "6.8.1959"
+  },
+  {
+   "label": "private_person",
+   "text": "Nadia Fässler"
+  },
+  {
+   "label": "private_person",
+   "text": "Romy Vögeli"
+  },
+  {
+   "label": "private_address",
+   "text": "Mühlerain 77"
+  },
+  {
+   "label": "private_phone",
+   "text": "076 325 61 80"
+  },
+  {
+   "label": "private_date",
+   "text": "9.1.1959"
+  },
+  {
+   "label": "private_person",
+   "text": "Urs Zgraggen"
+  },
+  {
+   "label": "private_person",
+   "text": "Fabian Zürcher"
+  },
+  {
+   "label": "private_address",
+   "text": "Lindenhofweg 78"
+  },
+  {
+   "label": "private_phone",
+   "text": "077 842 29 11"
+  },
+  {
+   "label": "private_date",
+   "text": "8.10.1981"
+  },
+  {
+   "label": "private_person",
+   "text": "Selina Planta"
+  },
+  {
+   "label": "private_person",
+   "text": "Flurina"
+  },
+  {
+   "label": "private_person",
+   "text": "Tschudi"
+  },
+  {
+   "label": "private_address",
+   "text": "Seeweg 20"
+  },
+  {
+   "label": "private_phone",
+   "text": "076 749 81 79"
+  },
+  {
+   "label": "private_date",
+   "text": "6.7.1967"
+  },
+  {
+   "label": "private_person",
+   "text": "Dario Pfister"
+  },
+  {
+   "label": "private_person",
+   "text": "Nils"
+  },
+  {
+   "label": "private_person",
+   "text": "Fässler"
+  },
+  {
+   "label": "private_address",
+   "text": "Seeweg 89"
+  },
+  {
+   "label": "private_phone",
+   "text": "078 931 78 36"
+  },
+  {
+   "label": "private_date",
+   "text": "18.2.1995"
+  },
+  {
+   "label": "private_person",
+   "text": "Mirjam Casutt"
+  },
+  {
+   "label": "private_person",
+   "text": "Nadia"
+  },
+  {
+   "label": "private_person",
+   "text": "Arnold"
+  },
+  {
+   "label": "private_address",
+   "text": "Schulstrasse 55"
+  },
+  {
+   "label": "private_phone",
+   "text": "077 765 50 83"
+  },
+  {
+   "label": "private_date",
+   "text": "10.7.1976"
+  },
+  {
+   "label": "private_person",
+   "text": "Pascal Arnold"
+  },
+  {
+   "label": "private_person",
+   "text": "Basil Steiner"
+  },
+  {
+   "label": "private_address",
+   "text": "Kirchweg 71"
+  },
+  {
+   "label": "private_phone",
+   "text": "078 751 51 70"
+  },
+  {
+   "label": "private_date",
+   "text": "8.2.2004"
+  }
+ ],
+ "whole": [
+  {
+   "label": "private_person",
+   "start": 26,
+   "end": 39,
+   "score": 0.9835482835769653
+  },
+  {
+   "label": "private_date",
+   "start": 57,
+   "end": 66,
+   "score": 0.9960429999563429
+  },
+  {
+   "label": "private_address",
+   "start": 72,
+   "end": 84,
+   "score": 0.639356255531311
+  },
+  {
+   "label": "private_address",
+   "start": 87,
+   "end": 98,
+   "score": 0.5635695457458496
+  },
+  {
+   "label": "private_phone",
+   "start": 115,
+   "end": 125,
+   "score": 0.9949700236320496
+  },
+  {
+   "label": "private_phone",
+   "start": 126,
+   "end": 129,
+   "score": 0.9928439259529114
+  },
+  {
+   "label": "private_person",
+   "start": 168,
+   "end": 175,
+   "score": 0.7372113466262817
+  },
+  {
+   "label": "private_person",
+   "start": 299,
+   "end": 311,
+   "score": 0.9900123874346415
+  },
+  {
+   "label": "private_address",
+   "start": 322,
+   "end": 340,
+   "score": 0.9596803784370422
+  },
+  {
+   "label": "private_address",
+   "start": 341,
+   "end": 347,
+   "score": 0.9712744355201721
+  },
+  {
+   "label": "private_date",
+   "start": 358,
+   "end": 368,
+   "score": 0.9991100668907166
+  },
+  {
+   "label": "private_person",
+   "start": 381,
+   "end": 396,
+   "score": 0.9922847937453877
+  },
+  {
+   "label": "private_phone",
+   "start": 474,
+   "end": 484,
+   "score": 0.9972043037414551
+  },
+  {
+   "label": "private_phone",
+   "start": 485,
+   "end": 487,
+   "score": 0.9980758428573608
+  },
+  {
+   "label": "private_person",
+   "start": 532,
+   "end": 545,
+   "score": 0.9915882850948133
+  },
+  {
+   "label": "private_address",
+   "start": 556,
+   "end": 577,
+   "score": 0.9788605570793152
+  },
+  {
+   "label": "private_address",
+   "start": 578,
+   "end": 582,
+   "score": 0.9883205890655518
+  },
+  {
+   "label": "private_date",
+   "start": 593,
+   "end": 601,
+   "score": 0.9982748329639435
+  },
+  {
+   "label": "private_person",
+   "start": 614,
+   "end": 626,
+   "score": 0.9896724025408427
+  },
+  {
+   "label": "private_phone",
+   "start": 704,
+   "end": 714,
+   "score": 0.996586799621582
+  },
+  {
+   "label": "private_phone",
+   "start": 715,
+   "end": 717,
+   "score": 0.997820258140564
+  },
+  {
+   "label": "private_person",
+   "start": 763,
+   "end": 778,
+   "score": 0.9772393107414246
+  },
+  {
+   "label": "private_address",
+   "start": 791,
+   "end": 826,
+   "score": 0.9434603387894838
+  },
+  {
+   "label": "private_date",
+   "start": 830,
+   "end": 839,
+   "score": 0.9988389280107286
+  },
+  {
+   "label": "private_person",
+   "start": 853,
+   "end": 867,
+   "score": 0.9782854715983073
+  },
+  {
+   "label": "private_phone",
+   "start": 933,
+   "end": 943,
+   "score": 0.9940397143363953
+  },
+  {
+   "label": "private_phone",
+   "start": 944,
+   "end": 946,
+   "score": 0.9957723021507263
+  },
+  {
+   "label": "private_person",
+   "start": 988,
+   "end": 1003,
+   "score": 0.991614914458731
+  },
+  {
+   "label": "private_address",
+   "start": 1014,
+   "end": 1047,
+   "score": 0.9839482456445694
+  },
+  {
+   "label": "private_date",
+   "start": 1058,
+   "end": 1068,
+   "score": 0.9993181109428406
+  },
+  {
+   "label": "private_person",
+   "start": 1081,
+   "end": 1092,
+   "score": 0.9886410103903877
+  },
+  {
+   "label": "private_phone",
+   "start": 1170,
+   "end": 1180,
+   "score": 0.9977709650993347
+  },
+  {
+   "label": "private_phone",
+   "start": 1181,
+   "end": 1183,
+   "score": 0.9982621073722839
+  },
+  {
+   "label": "private_person",
+   "start": 1237,
+   "end": 1250,
+   "score": 0.9880711875463787
+  },
+  {
+   "label": "private_date",
+   "start": 1268,
+   "end": 1277,
+   "score": 0.9990372127956815
+  },
+  {
+   "label": "private_address",
+   "start": 1283,
+   "end": 1289,
+   "score": 0.6052684783935547
+  },
+  {
+   "label": "private_phone",
+   "start": 1320,
+   "end": 1330,
+   "score": 0.9953093528747559
+  },
+  {
+   "label": "private_phone",
+   "start": 1331,
+   "end": 1333,
+   "score": 0.9952612519264221
+  },
+  {
+   "label": "private_person",
+   "start": 1373,
+   "end": 1376,
+   "score": 0.5912893712520599
+  },
+  {
+   "label": "private_person",
+   "start": 1506,
+   "end": 1519,
+   "score": 0.9880728721618652
+  },
+  {
+   "label": "private_address",
+   "start": 1531,
+   "end": 1544,
+   "score": 0.6992224454879761
+  },
+  {
+   "label": "private_address",
+   "start": 1545,
+   "end": 1549,
+   "score": 0.6337160468101501
+  },
+  {
+   "label": "private_person",
+   "start": 1562,
+   "end": 1568,
+   "score": 0.8558508157730103
+  },
+  {
+   "label": "private_date",
+   "start": 1579,
+   "end": 1587,
+   "score": 0.9988239407539368
+  },
+  {
+   "label": "private_phone",
+   "start": 1635,
+   "end": 1645,
+   "score": 0.9966707229614258
+  },
+  {
+   "label": "private_phone",
+   "start": 1646,
+   "end": 1648,
+   "score": 0.9981189370155334
+  },
+  {
+   "label": "private_person",
+   "start": 1662,
+   "end": 1668,
+   "score": 0.7545870542526245
+  },
+  {
+   "label": "private_person",
+   "start": 1717,
+   "end": 1724,
+   "score": 0.9876428842544556
+  },
+  {
+   "label": "private_person",
+   "start": 1725,
+   "end": 1731,
+   "score": 0.9818507432937622
+  },
+  {
+   "label": "private_date",
+   "start": 1749,
+   "end": 1758,
+   "score": 0.997437490357293
+  },
+  {
+   "label": "private_address",
+   "start": 1764,
+   "end": 1781,
+   "score": 0.7950237393379211
+  },
+  {
+   "label": "private_address",
+   "start": 1782,
+   "end": 1788,
+   "score": 0.672808825969696
+  },
+  {
+   "label": "private_phone",
+   "start": 1805,
+   "end": 1815,
+   "score": 0.9872421026229858
+  },
+  {
+   "label": "private_phone",
+   "start": 1816,
+   "end": 1818,
+   "score": 0.9927781224250793
+  },
+  {
+   "label": "private_person",
+   "start": 1858,
+   "end": 1863,
+   "score": 0.7023663520812988
+  },
+  {
+   "label": "private_person",
+   "start": 1988,
+   "end": 1992,
+   "score": 0.9843616485595703
+  },
+  {
+   "label": "private_person",
+   "start": 1993,
+   "end": 1996,
+   "score": 0.9770243763923645
+  },
+  {
+   "label": "private_address",
+   "start": 2007,
+   "end": 2025,
+   "score": 0.9811616539955139
+  },
+  {
+   "label": "private_address",
+   "start": 2026,
+   "end": 2030,
+   "score": 0.9903655052185059
+  },
+  {
+   "label": "private_date",
+   "start": 2041,
+   "end": 2049,
+   "score": 0.9966905415058136
+  },
+  {
+   "label": "private_person",
+   "start": 2062,
+   "end": 2075,
+   "score": 0.9907240710760418
+  },
+  {
+   "label": "private_phone",
+   "start": 2153,
+   "end": 2163,
+   "score": 0.9951095581054688
+  },
+  {
+   "label": "private_phone",
+   "start": 2164,
+   "end": 2166,
+   "score": 0.9975920915603638
+  },
+  {
+   "label": "private_person",
+   "start": 2220,
+   "end": 2231,
+   "score": 0.9760931590024162
+  },
+  {
+   "label": "private_date",
+   "start": 2249,
+   "end": 2257,
+   "score": 0.9980134963989258
+  },
+  {
+   "label": "private_address",
+   "start": 2263,
+   "end": 2276,
+   "score": 0.8041637539863586
+  },
+  {
+   "label": "private_address",
+   "start": 2277,
+   "end": 2282,
+   "score": 0.7588224411010742
+  },
+  {
+   "label": "private_phone",
+   "start": 2299,
+   "end": 2309,
+   "score": 0.9912625551223755
+  },
+  {
+   "label": "private_phone",
+   "start": 2310,
+   "end": 2312,
+   "score": 0.9967451095581055
+  },
+  {
+   "label": "private_person",
+   "start": 2352,
+   "end": 2358,
+   "score": 0.8362007439136505
+  },
+  {
+   "label": "private_person",
+   "start": 2492,
+   "end": 2503,
+   "score": 0.9734522104263306
+  },
+  {
+   "label": "private_date",
+   "start": 2521,
+   "end": 2530,
+   "score": 0.9973668720987108
+  },
+  {
+   "label": "private_address",
+   "start": 2536,
+   "end": 2564,
+   "score": 0.8168485959370931
+  },
+  {
+   "label": "private_phone",
+   "start": 2581,
+   "end": 2591,
+   "score": 0.9934471249580383
+  },
+  {
+   "label": "private_phone",
+   "start": 2592,
+   "end": 2594,
+   "score": 0.9968411922454834
+  },
+  {
+   "label": "private_person",
+   "start": 2634,
+   "end": 2639,
+   "score": 0.8457134962081909
+  },
+  {
+   "label": "private_person",
+   "start": 2769,
+   "end": 2782,
+   "score": 0.9906026959419251
+  },
+  {
+   "label": "private_address",
+   "start": 2794,
+   "end": 2819,
+   "score": 0.7814860805388419
+  },
+  {
+   "label": "private_person",
+   "start": 2832,
+   "end": 2836,
+   "score": 0.8064152598381042
+  },
+  {
+   "label": "private_date",
+   "start": 2847,
+   "end": 2856,
+   "score": 0.9988025426864624
+  },
+  {
+   "label": "private_phone",
+   "start": 2904,
+   "end": 2914,
+   "score": 0.9976971745491028
+  },
+  {
+   "label": "private_phone",
+   "start": 2915,
+   "end": 2917,
+   "score": 0.9985552430152893
+  },
+  {
+   "label": "private_person",
+   "start": 2931,
+   "end": 2938,
+   "score": 0.884094774723053
+  },
+  {
+   "label": "private_person",
+   "start": 2987,
+   "end": 2996,
+   "score": 0.9800399358455951
+  },
+  {
+   "label": "private_date",
+   "start": 3014,
+   "end": 3024,
+   "score": 0.9985058069229126
+  },
+  {
+   "label": "private_address",
+   "start": 3030,
+   "end": 3056,
+   "score": 0.7748953748393703
+  },
+  {
+   "label": "private_phone",
+   "start": 3073,
+   "end": 3083,
+   "score": 0.9959691166877747
+  },
+  {
+   "label": "private_phone",
+   "start": 3084,
+   "end": 3086,
+   "score": 0.9975806474685669
+  },
+  {
+   "label": "private_person",
+   "start": 3126,
+   "end": 3130,
+   "score": 0.8720393180847168
+  },
+  {
+   "label": "private_person",
+   "start": 3263,
+   "end": 3275,
+   "score": 0.8639276822408041
+  },
+  {
+   "label": "private_date",
+   "start": 3293,
+   "end": 3303,
+   "score": 0.9953619003295898
+  },
+  {
+   "label": "private_address",
+   "start": 3309,
+   "end": 3318,
+   "score": 0.5835147500038147
+  },
+  {
+   "label": "private_phone",
+   "start": 3344,
+   "end": 3354,
+   "score": 0.977157711982727
+  },
+  {
+   "label": "private_phone",
+   "start": 3355,
+   "end": 3357,
+   "score": 0.9902690649032593
+  },
+  {
+   "label": "private_person",
+   "start": 3531,
+   "end": 3545,
+   "score": 0.9870650172233582
+  },
+  {
+   "label": "private_address",
+   "start": 3557,
+   "end": 3586,
+   "score": 0.9222550496459008
+  },
+  {
+   "label": "private_person",
+   "start": 3599,
+   "end": 3604,
+   "score": 0.9567005634307861
+  },
+  {
+   "label": "private_date",
+   "start": 3615,
+   "end": 3624,
+   "score": 0.9990784790780809
+  },
+  {
+   "label": "private_phone",
+   "start": 3672,
+   "end": 3682,
+   "score": 0.9932439923286438
+  },
+  {
+   "label": "private_phone",
+   "start": 3683,
+   "end": 3685,
+   "score": 0.9968626499176025
+  },
+  {
+   "label": "private_person",
+   "start": 3699,
+   "end": 3705,
+   "score": 0.8413743078708649
+  },
+  {
+   "label": "private_person",
+   "start": 3746,
+   "end": 3758,
+   "score": 0.974878750349346
+  },
+  {
+   "label": "private_address",
+   "start": 3771,
+   "end": 3791,
+   "score": 0.9634067416191101
+  },
+  {
+   "label": "private_address",
+   "start": 3792,
+   "end": 3798,
+   "score": 0.9722295999526978
+  },
+  {
+   "label": "private_date",
+   "start": 3802,
+   "end": 3811,
+   "score": 0.9976430601543851
+  },
+  {
+   "label": "private_person",
+   "start": 3825,
+   "end": 3838,
+   "score": 0.9628731936216355
+  },
+  {
+   "label": "private_phone",
+   "start": 3904,
+   "end": 3914,
+   "score": 0.9968506097793579
+  },
+  {
+   "label": "private_phone",
+   "start": 3915,
+   "end": 3917,
+   "score": 0.9974187612533569
+  },
+  {
+   "label": "private_person",
+   "start": 3959,
+   "end": 3970,
+   "score": 0.978760551661253
+  },
+  {
+   "label": "private_address",
+   "start": 3981,
+   "end": 3999,
+   "score": 0.979792058467865
+  },
+  {
+   "label": "private_address",
+   "start": 4000,
+   "end": 4006,
+   "score": 0.9860255122184753
+  },
+  {
+   "label": "private_date",
+   "start": 4017,
+   "end": 4026,
+   "score": 0.9990148146947225
+  },
+  {
+   "label": "private_person",
+   "start": 4039,
+   "end": 4053,
+   "score": 0.9788210391998291
+  },
+  {
+   "label": "private_phone",
+   "start": 4131,
+   "end": 4141,
+   "score": 0.9961946606636047
+  },
+  {
+   "label": "private_phone",
+   "start": 4142,
+   "end": 4144,
+   "score": 0.9977617263793945
+  },
+  {
+   "label": "private_person",
+   "start": 4190,
+   "end": 4202,
+   "score": 0.9850538828793693
+  },
+  {
+   "label": "private_address",
+   "start": 4215,
+   "end": 4247,
+   "score": 0.9887918610321847
+  },
+  {
+   "label": "private_date",
+   "start": 4251,
+   "end": 4260,
+   "score": 0.9989293681250678
+  },
+  {
+   "label": "private_person",
+   "start": 4274,
+   "end": 4286,
+   "score": 0.9820643067359924
+  },
+  {
+   "label": "private_phone",
+   "start": 4352,
+   "end": 4362,
+   "score": 0.9975875616073608
+  },
+  {
+   "label": "private_phone",
+   "start": 4363,
+   "end": 4365,
+   "score": 0.9983527660369873
+  },
+  {
+   "label": "private_person",
+   "start": 4408,
+   "end": 4421,
+   "score": 0.9838757038116455
+  },
+  {
+   "label": "private_address",
+   "start": 4434,
+   "end": 4457,
+   "score": 0.9847485511391251
+  },
+  {
+   "label": "private_date",
+   "start": 4461,
+   "end": 4470,
+   "score": 0.998868015077379
+  },
+  {
+   "label": "private_person",
+   "start": 4484,
+   "end": 4490,
+   "score": 0.9792553186416626
+  },
+  {
+   "label": "private_person",
+   "start": 4491,
+   "end": 4497,
+   "score": 0.9739963412284851
+  },
+  {
+   "label": "private_phone",
+   "start": 4563,
+   "end": 4573,
+   "score": 0.996210515499115
+  },
+  {
+   "label": "private_phone",
+   "start": 4574,
+   "end": 4576,
+   "score": 0.9979298114776611
+  },
+  {
+   "label": "private_person",
+   "start": 4623,
+   "end": 4637,
+   "score": 0.9888450762499934
+  },
+  {
+   "label": "private_address",
+   "start": 4649,
+   "end": 4667,
+   "score": 0.9518724571574818
+  },
+  {
+   "label": "private_person",
+   "start": 4680,
+   "end": 4686,
+   "score": 0.8963260650634766
+  },
+  {
+   "label": "private_date",
+   "start": 4697,
+   "end": 4705,
+   "score": 0.9993317425251007
+  },
+  {
+   "label": "private_phone",
+   "start": 4753,
+   "end": 4763,
+   "score": 0.9964262247085571
+  },
+  {
+   "label": "private_phone",
+   "start": 4764,
+   "end": 4766,
+   "score": 0.99847012758255
+  },
+  {
+   "label": "private_person",
+   "start": 4780,
+   "end": 4787,
+   "score": 0.698703944683075
+  },
+  {
+   "label": "private_person",
+   "start": 4828,
+   "end": 4841,
+   "score": 0.9932239055633545
+  },
+  {
+   "label": "private_address",
+   "start": 4854,
+   "end": 4884,
+   "score": 0.9925450682640076
+  },
+  {
+   "label": "private_date",
+   "start": 4888,
+   "end": 4896,
+   "score": 0.9987843930721283
+  },
+  {
+   "label": "private_person",
+   "start": 4910,
+   "end": 4921,
+   "score": 0.9927552447599524
+  },
+  {
+   "label": "private_phone",
+   "start": 4987,
+   "end": 4997,
+   "score": 0.9966551065444946
+  },
+  {
+   "label": "private_phone",
+   "start": 4998,
+   "end": 5000,
+   "score": 0.9970122575759888
+  },
+  {
+   "label": "private_person",
+   "start": 5042,
+   "end": 5054,
+   "score": 0.9865320444107055
+  },
+  {
+   "label": "private_address",
+   "start": 5065,
+   "end": 5086,
+   "score": 0.9916374087333679
+  },
+  {
+   "label": "private_address",
+   "start": 5087,
+   "end": 5092,
+   "score": 0.9923076629638672
+  },
+  {
+   "label": "private_date",
+   "start": 5103,
+   "end": 5112,
+   "score": 0.9993460377057394
+  },
+  {
+   "label": "private_person",
+   "start": 5125,
+   "end": 5139,
+   "score": 0.9873746434847513
+  },
+  {
+   "label": "private_phone",
+   "start": 5217,
+   "end": 5227,
+   "score": 0.9980648159980774
+  },
+  {
+   "label": "private_phone",
+   "start": 5228,
+   "end": 5230,
+   "score": 0.9986364245414734
+  },
+  {
+   "label": "private_person",
+   "start": 5284,
+   "end": 5297,
+   "score": 0.8850192364893461
+  },
+  {
+   "label": "private_date",
+   "start": 5315,
+   "end": 5323,
+   "score": 0.9975147843360901
+  },
+  {
+   "label": "private_address",
+   "start": 5329,
+   "end": 5335,
+   "score": 0.5539535284042358
+  },
+  {
+   "label": "private_phone",
+   "start": 5364,
+   "end": 5374,
+   "score": 0.9927394986152649
+  },
+  {
+   "label": "private_phone",
+   "start": 5375,
+   "end": 5377,
+   "score": 0.9957854151725769
+  },
+  {
+   "label": "private_person",
+   "start": 5554,
+   "end": 5567,
+   "score": 0.9843962579965592
+  },
+  {
+   "label": "private_address",
+   "start": 5579,
+   "end": 5599,
+   "score": 0.8157285622188023
+  },
+  {
+   "label": "private_person",
+   "start": 5612,
+   "end": 5616,
+   "score": 0.8745085597038269
+  },
+  {
+   "label": "private_date",
+   "start": 5627,
+   "end": 5636,
+   "score": 0.999045213063558
+  },
+  {
+   "label": "private_phone",
+   "start": 5684,
+   "end": 5694,
+   "score": 0.9952727556228638
+  },
+  {
+   "label": "private_phone",
+   "start": 5695,
+   "end": 5697,
+   "score": 0.9977211356163025
+  },
+  {
+   "label": "private_person",
+   "start": 5763,
+   "end": 5776,
+   "score": 0.9892524669044896
+  },
+  {
+   "label": "private_address",
+   "start": 5788,
+   "end": 5816,
+   "score": 0.9279770816073698
+  },
+  {
+   "label": "private_date",
+   "start": 5845,
+   "end": 5854,
+   "score": 0.9992904133266873
+  },
+  {
+   "label": "private_phone",
+   "start": 5902,
+   "end": 5912,
+   "score": 0.9988189935684204
+  },
+  {
+   "label": "private_phone",
+   "start": 5913,
+   "end": 5915,
+   "score": 0.9992064833641052
+  },
+  {
+   "label": "private_person",
+   "start": 5929,
+   "end": 5935,
+   "score": 0.8096746802330017
+  },
+  {
+   "label": "private_person",
+   "start": 5976,
+   "end": 5982,
+   "score": 0.9930617213249207
+  },
+  {
+   "label": "private_person",
+   "start": 5983,
+   "end": 5989,
+   "score": 0.9877117276191711
+  },
+  {
+   "label": "private_address",
+   "start": 6002,
+   "end": 6031,
+   "score": 0.9934775739908218
+  },
+  {
+   "label": "private_date",
+   "start": 6035,
+   "end": 6043,
+   "score": 0.9981739223003387
+  },
+  {
+   "label": "private_person",
+   "start": 6057,
+   "end": 6070,
+   "score": 0.9915560990571975
+  },
+  {
+   "label": "private_phone",
+   "start": 6136,
+   "end": 6146,
+   "score": 0.9979826211929321
+  },
+  {
+   "label": "private_phone",
+   "start": 6147,
+   "end": 6149,
+   "score": 0.997968852519989
+  }
+ ],
+ "windows": [
+  {
+   "start": 0,
+   "end": 515,
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 26,
+     "end": 39,
+     "score": 0.9926721632480622
+    },
+    {
+     "label": "private_date",
+     "start": 57,
+     "end": 66,
+     "score": 0.9991312026977539
+    },
+    {
+     "label": "private_address",
+     "start": 72,
+     "end": 84,
+     "score": 0.7355930805206299
+    },
+    {
+     "label": "private_address",
+     "start": 87,
+     "end": 98,
+     "score": 0.5376515090465546
+    },
+    {
+     "label": "private_phone",
+     "start": 115,
+     "end": 125,
+     "score": 0.9973295331001282
+    },
+    {
+     "label": "private_phone",
+     "start": 126,
+     "end": 129,
+     "score": 0.9971461892127991
+    },
+    {
+     "label": "private_person",
+     "start": 168,
+     "end": 175,
+     "score": 0.5859507322311401
+    },
+    {
+     "label": "private_person",
+     "start": 299,
+     "end": 311,
+     "score": 0.989929179350535
+    },
+    {
+     "label": "private_address",
+     "start": 322,
+     "end": 340,
+     "score": 0.9959791302680969
+    },
+    {
+     "label": "private_address",
+     "start": 341,
+     "end": 347,
+     "score": 0.9975836277008057
+    },
+    {
+     "label": "private_date",
+     "start": 358,
+     "end": 368,
+     "score": 0.9997227311134338
+    },
+    {
+     "label": "private_person",
+     "start": 381,
+     "end": 396,
+     "score": 0.9947855418378656
+    },
+    {
+     "label": "private_phone",
+     "start": 474,
+     "end": 484,
+     "score": 0.9986305236816406
+    },
+    {
+     "label": "private_phone",
+     "start": 485,
+     "end": 487,
+     "score": 0.9989193677902222
+    }
+   ]
+  },
+  {
+   "start": 370,
+   "end": 915,
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 11,
+     "end": 26,
+     "score": 0.9998230067166415
+    },
+    {
+     "label": "private_phone",
+     "start": 104,
+     "end": 114,
+     "score": 0.999744713306427
+    },
+    {
+     "label": "private_phone",
+     "start": 115,
+     "end": 117,
+     "score": 0.9997598528862
+    },
+    {
+     "label": "private_person",
+     "start": 162,
+     "end": 175,
+     "score": 0.999798944121913
+    },
+    {
+     "label": "private_address",
+     "start": 186,
+     "end": 207,
+     "score": 0.9998956322669983
+    },
+    {
+     "label": "private_address",
+     "start": 208,
+     "end": 212,
+     "score": 0.9996423721313477
+    },
+    {
+     "label": "private_date",
+     "start": 223,
+     "end": 231,
+     "score": 0.9998174607753754
+    },
+    {
+     "label": "private_person",
+     "start": 244,
+     "end": 256,
+     "score": 0.9997515678405762
+    },
+    {
+     "label": "private_phone",
+     "start": 334,
+     "end": 344,
+     "score": 0.9997060894966125
+    },
+    {
+     "label": "private_phone",
+     "start": 345,
+     "end": 347,
+     "score": 0.9997813105583191
+    },
+    {
+     "label": "private_person",
+     "start": 393,
+     "end": 408,
+     "score": 0.9995586752891541
+    },
+    {
+     "label": "private_address",
+     "start": 421,
+     "end": 456,
+     "score": 0.9997523802777996
+    },
+    {
+     "label": "private_date",
+     "start": 460,
+     "end": 469,
+     "score": 0.9998418887456259
+    },
+    {
+     "label": "private_person",
+     "start": 483,
+     "end": 497,
+     "score": 0.9994704723358154
+    }
+   ]
+  },
+  {
+   "start": 841,
+   "end": 1399,
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 12,
+     "end": 26,
+     "score": 0.9987032413482666
+    },
+    {
+     "label": "private_phone",
+     "start": 92,
+     "end": 102,
+     "score": 0.9989984631538391
+    },
+    {
+     "label": "private_phone",
+     "start": 103,
+     "end": 105,
+     "score": 0.999276340007782
+    },
+    {
+     "label": "private_person",
+     "start": 147,
+     "end": 162,
+     "score": 0.997925253018089
+    },
+    {
+     "label": "private_address",
+     "start": 173,
+     "end": 206,
+     "score": 0.9987659454345703
+    },
+    {
+     "label": "private_date",
+     "start": 217,
+     "end": 227,
+     "score": 0.9998226404190064
+    },
+    {
+     "label": "private_person",
+     "start": 240,
+     "end": 251,
+     "score": 0.997776104344262
+    },
+    {
+     "label": "private_phone",
+     "start": 329,
+     "end": 339,
+     "score": 0.9993330836296082
+    },
+    {
+     "label": "private_phone",
+     "start": 340,
+     "end": 342,
+     "score": 0.999593198299408
+    },
+    {
+     "label": "private_person",
+     "start": 396,
+     "end": 409,
+     "score": 0.9693640031312641
+    },
+    {
+     "label": "private_date",
+     "start": 427,
+     "end": 436,
+     "score": 0.9995770520634122
+    },
+    {
+     "label": "private_address",
+     "start": 442,
+     "end": 448,
+     "score": 0.6307686567306519
+    },
+    {
+     "label": "private_phone",
+     "start": 479,
+     "end": 489,
+     "score": 0.9980292320251465
+    },
+    {
+     "label": "private_phone",
+     "start": 490,
+     "end": 492,
+     "score": 0.9989041090011597
+    },
+    {
+     "label": "private_person",
+     "start": 532,
+     "end": 535,
+     "score": 0.7202221751213074
+    }
+   ]
+  },
+  {
+   "start": 1305,
+   "end": 1886,
+   "spans": [
+    {
+     "label": "private_phone",
+     "start": 15,
+     "end": 25,
+     "score": 0.9918750524520874
+    },
+    {
+     "label": "private_phone",
+     "start": 26,
+     "end": 28,
+     "score": 0.9925992488861084
+    },
+    {
+     "label": "private_person",
+     "start": 68,
+     "end": 71,
+     "score": 0.6354666650295258
+    },
+    {
+     "label": "private_person",
+     "start": 201,
+     "end": 214,
+     "score": 0.9931413985434032
+    },
+    {
+     "label": "private_address",
+     "start": 226,
+     "end": 239,
+     "score": 0.8642798662185669
+    },
+    {
+     "label": "private_address",
+     "start": 240,
+     "end": 244,
+     "score": 0.8003477454185486
+    },
+    {
+     "label": "private_person",
+     "start": 257,
+     "end": 263,
+     "score": 0.9668125510215759
+    },
+    {
+     "label": "private_date",
+     "start": 274,
+     "end": 282,
+     "score": 0.9992485642433167
+    },
+    {
+     "label": "private_phone",
+     "start": 330,
+     "end": 340,
+     "score": 0.993652880191803
+    },
+    {
+     "label": "private_phone",
+     "start": 341,
+     "end": 343,
+     "score": 0.9939872026443481
+    },
+    {
+     "label": "private_person",
+     "start": 357,
+     "end": 363,
+     "score": 0.9466415047645569
+    },
+    {
+     "label": "private_person",
+     "start": 412,
+     "end": 419,
+     "score": 0.9763835668563843
+    },
+    {
+     "label": "private_person",
+     "start": 420,
+     "end": 426,
+     "score": 0.9590449333190918
+    },
+    {
+     "label": "private_date",
+     "start": 444,
+     "end": 453,
+     "score": 0.9991578923331367
+    },
+    {
+     "label": "private_address",
+     "start": 459,
+     "end": 471,
+     "score": 0.886603832244873
+    },
+    {
+     "label": "private_address",
+     "start": 472,
+     "end": 474,
+     "score": 0.4691919684410095
+    },
+    {
+     "label": "private_address",
+     "start": 475,
+     "end": 476,
+     "score": 0.5397850871086121
+    },
+    {
+     "label": "private_address",
+     "start": 477,
+     "end": 483,
+     "score": 0.5797231197357178
+    },
+    {
+     "label": "private_phone",
+     "start": 500,
+     "end": 510,
+     "score": 0.9958407282829285
+    },
+    {
+     "label": "private_phone",
+     "start": 511,
+     "end": 513,
+     "score": 0.9962728023529053
+    },
+    {
+     "label": "private_person",
+     "start": 553,
+     "end": 558,
+     "score": 0.7510079741477966
+    }
+   ]
+  },
+  {
+   "start": 1790,
+   "end": 2381,
+   "spans": [
+    {
+     "label": "private_phone",
+     "start": 15,
+     "end": 25,
+     "score": 0.9902549982070923
+    },
+    {
+     "label": "private_phone",
+     "start": 26,
+     "end": 28,
+     "score": 0.9939281940460205
+    },
+    {
+     "label": "private_person",
+     "start": 68,
+     "end": 73,
+     "score": 0.7091334462165833
+    },
+    {
+     "label": "private_person",
+     "start": 198,
+     "end": 202,
+     "score": 0.9950220584869385
+    },
+    {
+     "label": "private_person",
+     "start": 203,
+     "end": 206,
+     "score": 0.992608368396759
+    },
+    {
+     "label": "private_address",
+     "start": 217,
+     "end": 235,
+     "score": 0.9956057071685791
+    },
+    {
+     "label": "private_address",
+     "start": 236,
+     "end": 240,
+     "score": 0.9978502988815308
+    },
+    {
+     "label": "private_date",
+     "start": 251,
+     "end": 259,
+     "score": 0.999618411064148
+    },
+    {
+     "label": "private_person",
+     "start": 272,
+     "end": 285,
+     "score": 0.9953014317311739
+    },
+    {
+     "label": "private_phone",
+     "start": 363,
+     "end": 373,
+     "score": 0.9978845715522766
+    },
+    {
+     "label": "private_phone",
+     "start": 374,
+     "end": 376,
+     "score": 0.9983593821525574
+    },
+    {
+     "label": "private_person",
+     "start": 430,
+     "end": 441,
+     "score": 0.97311410483192
+    },
+    {
+     "label": "private_date",
+     "start": 459,
+     "end": 467,
+     "score": 0.9992665648460388
+    },
+    {
+     "label": "private_address",
+     "start": 473,
+     "end": 486,
+     "score": 0.7222675085067749
+    },
+    {
+     "label": "private_address",
+     "start": 487,
+     "end": 492,
+     "score": 0.5597099661827087
+    },
+    {
+     "label": "private_phone",
+     "start": 509,
+     "end": 519,
+     "score": 0.9966721534729004
+    },
+    {
+     "label": "private_phone",
+     "start": 520,
+     "end": 522,
+     "score": 0.9977030158042908
+    },
+    {
+     "label": "private_person",
+     "start": 562,
+     "end": 568,
+     "score": 0.877951443195343
+    }
+   ]
+  },
+  {
+   "start": 2284,
+   "end": 2821,
+   "spans": [
+    {
+     "label": "private_phone",
+     "start": 15,
+     "end": 25,
+     "score": 0.9918346405029297
+    },
+    {
+     "label": "private_phone",
+     "start": 26,
+     "end": 28,
+     "score": 0.9928021430969238
+    },
+    {
+     "label": "private_person",
+     "start": 68,
+     "end": 74,
+     "score": 0.8227411210536957
+    },
+    {
+     "label": "private_person",
+     "start": 208,
+     "end": 219,
+     "score": 0.9851417541503906
+    },
+    {
+     "label": "private_date",
+     "start": 237,
+     "end": 246,
+     "score": 0.9990442792574564
+    },
+    {
+     "label": "private_address",
+     "start": 252,
+     "end": 280,
+     "score": 0.7070266008377075
+    },
+    {
+     "label": "private_phone",
+     "start": 297,
+     "end": 307,
+     "score": 0.9917038083076477
+    },
+    {
+     "label": "private_phone",
+     "start": 308,
+     "end": 310,
+     "score": 0.9953004121780396
+    },
+    {
+     "label": "private_person",
+     "start": 350,
+     "end": 355,
+     "score": 0.9677571356296539
+    },
+    {
+     "label": "private_person",
+     "start": 485,
+     "end": 498,
+     "score": 0.9751179993152619
+    },
+    {
+     "label": "private_address",
+     "start": 510,
+     "end": 535,
+     "score": 0.8918305943089146
+    }
+   ]
+  },
+  {
+   "start": 2747,
+   "end": 3329,
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 22,
+     "end": 35,
+     "score": 0.9934350609779358
+    },
+    {
+     "label": "private_address",
+     "start": 47,
+     "end": 72,
+     "score": 0.8757606994721198
+    },
+    {
+     "label": "private_person",
+     "start": 85,
+     "end": 89,
+     "score": 0.8463007211685181
+    },
+    {
+     "label": "private_date",
+     "start": 100,
+     "end": 109,
+     "score": 0.9992804659737481
+    },
+    {
+     "label": "private_phone",
+     "start": 157,
+     "end": 167,
+     "score": 0.9951095581054688
+    },
+    {
+     "label": "private_phone",
+     "start": 168,
+     "end": 170,
+     "score": 0.99628084897995
+    },
+    {
+     "label": "private_person",
+     "start": 184,
+     "end": 191,
+     "score": 0.9336437880992889
+    },
+    {
+     "label": "private_person",
+     "start": 240,
+     "end": 249,
+     "score": 0.9722960086969229
+    },
+    {
+     "label": "private_date",
+     "start": 267,
+     "end": 277,
+     "score": 0.999043869972229
+    },
+    {
+     "label": "private_address",
+     "start": 283,
+     "end": 309,
+     "score": 0.8051109571714659
+    },
+    {
+     "label": "private_phone",
+     "start": 326,
+     "end": 336,
+     "score": 0.9854052662849426
+    },
+    {
+     "label": "private_phone",
+     "start": 337,
+     "end": 339,
+     "score": 0.9936187267303467
+    },
+    {
+     "label": "private_person",
+     "start": 379,
+     "end": 383,
+     "score": 0.6391070485115051
+    },
+    {
+     "label": "private_person",
+     "start": 441,
+     "end": 447,
+     "score": 0.5905971527099609
+    },
+    {
+     "label": "private_person",
+     "start": 516,
+     "end": 528,
+     "score": 0.9718853235244751
+    },
+    {
+     "label": "private_date",
+     "start": 546,
+     "end": 556,
+     "score": 0.9992154836654663
+    },
+    {
+     "label": "private_address",
+     "start": 562,
+     "end": 575,
+     "score": 0.8322329521179199
+    },
+    {
+     "label": "private_address",
+     "start": 576,
+     "end": 580,
+     "score": 0.7005482912063599
+    }
+   ]
+  },
+  {
+   "start": 3237,
+   "end": 3813,
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 26,
+     "end": 38,
+     "score": 0.9575178821881613
+    },
+    {
+     "label": "private_date",
+     "start": 56,
+     "end": 66,
+     "score": 0.9986467957496643
+    },
+    {
+     "label": "private_address",
+     "start": 72,
+     "end": 83,
+     "score": 0.7159071564674377
+    },
+    {
+     "label": "private_address",
+     "start": 86,
+     "end": 90,
+     "score": 0.5569791197776794
+    },
+    {
+     "label": "private_phone",
+     "start": 107,
+     "end": 117,
+     "score": 0.9879130125045776
+    },
+    {
+     "label": "private_phone",
+     "start": 118,
+     "end": 120,
+     "score": 0.9889295697212219
+    },
+    {
+     "label": "private_person",
+     "start": 294,
+     "end": 308,
+     "score": 0.9901278416315714
+    },
+    {
+     "label": "private_address",
+     "start": 320,
+     "end": 349,
+     "score": 0.9306246191263199
+    },
+    {
+     "label": "private_person",
+     "start": 362,
+     "end": 367,
+     "score": 0.9694823920726776
+    },
+    {
+     "label": "private_date",
+     "start": 378,
+     "end": 387,
+     "score": 0.9992627567715116
+    },
+    {
+     "label": "private_phone",
+     "start": 435,
+     "end": 445,
+     "score": 0.9954402446746826
+    },
+    {
+     "label": "private_phone",
+     "start": 446,
+     "end": 448,
+     "score": 0.9964599013328552
+    },
+    {
+     "label": "private_person",
+     "start": 462,
+     "end": 468,
+     "score": 0.7736063897609711
+    },
+    {
+     "label": "private_person",
+     "start": 509,
+     "end": 521,
+     "score": 0.9844869626195807
+    },
+    {
+     "label": "private_address",
+     "start": 534,
+     "end": 554,
+     "score": 0.9912386536598206
+    },
+    {
+     "label": "private_address",
+     "start": 555,
+     "end": 561,
+     "score": 0.9949171543121338
+    },
+    {
+     "label": "private_date",
+     "start": 565,
+     "end": 574,
+     "score": 0.9994192388322618
+    }
+   ]
+  },
+  {
+   "start": 3728,
+   "end": 4262,
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 18,
+     "end": 30,
+     "score": 0.9997362180760032
+    },
+    {
+     "label": "private_address",
+     "start": 43,
+     "end": 63,
+     "score": 0.9998127818107605
+    },
+    {
+     "label": "private_address",
+     "start": 64,
+     "end": 70,
+     "score": 0.9990556836128235
+    },
+    {
+     "label": "private_date",
+     "start": 74,
+     "end": 83,
+     "score": 0.9997608131832547
+    },
+    {
+     "label": "private_person",
+     "start": 97,
+     "end": 110,
+     "score": 0.9995015949010849
+    },
+    {
+     "label": "private_phone",
+     "start": 176,
+     "end": 186,
+     "score": 0.9997541308403015
+    },
+    {
+     "label": "private_phone",
+     "start": 187,
+     "end": 189,
+     "score": 0.9997974038124084
+    },
+    {
+     "label": "private_person",
+     "start": 231,
+     "end": 242,
+     "score": 0.9997017346322536
+    },
+    {
+     "label": "private_address",
+     "start": 253,
+     "end": 271,
+     "score": 0.9998354911804199
+    },
+    {
+     "label": "private_address",
+     "start": 272,
+     "end": 278,
+     "score": 0.9991902709007263
+    },
+    {
+     "label": "private_date",
+     "start": 289,
+     "end": 298,
+     "score": 0.9998397164874606
+    },
+    {
+     "label": "private_person",
+     "start": 311,
+     "end": 325,
+     "score": 0.9996469219525655
+    },
+    {
+     "label": "private_phone",
+     "start": 403,
+     "end": 413,
+     "score": 0.9997597932815552
+    },
+    {
+     "label": "private_phone",
+     "start": 414,
+     "end": 416,
+     "score": 0.9998342990875244
+    },
+    {
+     "label": "private_person",
+     "start": 462,
+     "end": 474,
+     "score": 0.999624490737915
+    },
+    {
+     "label": "private_address",
+     "start": 487,
+     "end": 519,
+     "score": 0.9998795954804671
+    },
+    {
+     "label": "private_date",
+     "start": 523,
+     "end": 532,
+     "score": 0.9998202853732638
+    }
+   ]
+  },
+  {
+   "start": 4172,
+   "end": 4737,
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 18,
+     "end": 30,
+     "score": 0.9997773556148305
+    },
+    {
+     "label": "private_address",
+     "start": 43,
+     "end": 75,
+     "score": 0.9994220639529982
+    },
+    {
+     "label": "private_date",
+     "start": 79,
+     "end": 88,
+     "score": 0.9996296167373657
+    },
+    {
+     "label": "private_person",
+     "start": 102,
+     "end": 114,
+     "score": 0.9995814561843872
+    },
+    {
+     "label": "private_phone",
+     "start": 180,
+     "end": 190,
+     "score": 0.9996899366378784
+    },
+    {
+     "label": "private_phone",
+     "start": 191,
+     "end": 193,
+     "score": 0.9995688796043396
+    },
+    {
+     "label": "private_person",
+     "start": 236,
+     "end": 249,
+     "score": 0.9996540516614913
+    },
+    {
+     "label": "private_address",
+     "start": 262,
+     "end": 285,
+     "score": 0.9990663020699112
+    },
+    {
+     "label": "private_date",
+     "start": 289,
+     "end": 298,
+     "score": 0.9997801383336385
+    },
+    {
+     "label": "private_person",
+     "start": 312,
+     "end": 318,
+     "score": 0.9996967315673828
+    },
+    {
+     "label": "private_person",
+     "start": 319,
+     "end": 325,
+     "score": 0.9994978904724121
+    },
+    {
+     "label": "private_phone",
+     "start": 391,
+     "end": 401,
+     "score": 0.999431312084198
+    },
+    {
+     "label": "private_phone",
+     "start": 402,
+     "end": 404,
+     "score": 0.9995205402374268
+    },
+    {
+     "label": "private_person",
+     "start": 451,
+     "end": 465,
+     "score": 0.9993606805801392
+    },
+    {
+     "label": "private_address",
+     "start": 477,
+     "end": 495,
+     "score": 0.9464127042076804
+    },
+    {
+     "label": "private_person",
+     "start": 508,
+     "end": 514,
+     "score": 0.9216881990432739
+    },
+    {
+     "label": "private_date",
+     "start": 525,
+     "end": 533,
+     "score": 0.9996711313724518
+    }
+   ]
+  },
+  {
+   "start": 4601,
+   "end": 5190,
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 22,
+     "end": 36,
+     "score": 0.9997857368510702
+    },
+    {
+     "label": "private_address",
+     "start": 48,
+     "end": 66,
+     "score": 0.9905735525217924
+    },
+    {
+     "label": "private_person",
+     "start": 79,
+     "end": 85,
+     "score": 0.9481996893882751
+    },
+    {
+     "label": "private_date",
+     "start": 96,
+     "end": 104,
+     "score": 0.9997289478778839
+    },
+    {
+     "label": "private_phone",
+     "start": 152,
+     "end": 162,
+     "score": 0.9996759295463562
+    },
+    {
+     "label": "private_phone",
+     "start": 163,
+     "end": 165,
+     "score": 0.9997240900993347
+    },
+    {
+     "label": "private_person",
+     "start": 179,
+     "end": 186,
+     "score": 0.9949897825717926
+    },
+    {
+     "label": "private_person",
+     "start": 227,
+     "end": 240,
+     "score": 0.9996234357357026
+    },
+    {
+     "label": "private_address",
+     "start": 253,
+     "end": 283,
+     "score": 0.9994626583122626
+    },
+    {
+     "label": "private_date",
+     "start": 287,
+     "end": 295,
+     "score": 0.9997802674770355
+    },
+    {
+     "label": "private_person",
+     "start": 309,
+     "end": 320,
+     "score": 0.9996358261388891
+    },
+    {
+     "label": "private_phone",
+     "start": 386,
+     "end": 396,
+     "score": 0.9996770024299622
+    },
+    {
+     "label": "private_phone",
+     "start": 397,
+     "end": 399,
+     "score": 0.9996960163116455
+    },
+    {
+     "label": "private_person",
+     "start": 441,
+     "end": 453,
+     "score": 0.9995057344436645
+    },
+    {
+     "label": "private_address",
+     "start": 464,
+     "end": 485,
+     "score": 0.999423086643219
+    },
+    {
+     "label": "private_address",
+     "start": 486,
+     "end": 491,
+     "score": 0.999388575553894
+    },
+    {
+     "label": "private_date",
+     "start": 502,
+     "end": 511,
+     "score": 0.9998192654715644
+    },
+    {
+     "label": "private_person",
+     "start": 524,
+     "end": 538,
+     "score": 0.9994890093803406
+    }
+   ]
+  },
+  {
+   "start": 5114,
+   "end": 5668,
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 11,
+     "end": 25,
+     "score": 0.9953627785046896
+    },
+    {
+     "label": "private_phone",
+     "start": 103,
+     "end": 113,
+     "score": 0.997197151184082
+    },
+    {
+     "label": "private_phone",
+     "start": 114,
+     "end": 116,
+     "score": 0.9985452890396118
+    },
+    {
+     "label": "private_person",
+     "start": 170,
+     "end": 183,
+     "score": 0.9533212655468991
+    },
+    {
+     "label": "private_date",
+     "start": 201,
+     "end": 209,
+     "score": 0.9992824494838715
+    },
+    {
+     "label": "private_address",
+     "start": 215,
+     "end": 224,
+     "score": 0.6429523825645447
+    },
+    {
+     "label": "private_phone",
+     "start": 250,
+     "end": 260,
+     "score": 0.9943112134933472
+    },
+    {
+     "label": "private_phone",
+     "start": 261,
+     "end": 263,
+     "score": 0.9975570440292358
+    },
+    {
+     "label": "private_person",
+     "start": 303,
+     "end": 310,
+     "score": 0.6548549234867096
+    },
+    {
+     "label": "private_person",
+     "start": 440,
+     "end": 453,
+     "score": 0.9906401336193085
+    },
+    {
+     "label": "private_address",
+     "start": 465,
+     "end": 471,
+     "score": 0.9374046325683594
+    },
+    {
+     "label": "private_address",
+     "start": 472,
+     "end": 474,
+     "score": 0.5180861353874207
+    },
+    {
+     "label": "private_address",
+     "start": 475,
+     "end": 485,
+     "score": 0.6798991097344292
+    },
+    {
+     "label": "private_person",
+     "start": 498,
+     "end": 502,
+     "score": 0.9213917255401611
+    },
+    {
+     "label": "private_date",
+     "start": 513,
+     "end": 522,
+     "score": 0.9993792507383559
+    }
+   ]
+  },
+  {
+   "start": 5532,
+   "end": 6118,
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 22,
+     "end": 35,
+     "score": 0.9996205300092698
+    },
+    {
+     "label": "private_address",
+     "start": 47,
+     "end": 67,
+     "score": 0.8903042503765651
+    },
+    {
+     "label": "private_person",
+     "start": 80,
+     "end": 84,
+     "score": 0.973430335521698
+    },
+    {
+     "label": "private_date",
+     "start": 95,
+     "end": 104,
+     "score": 0.9996664656533135
+    },
+    {
+     "label": "private_phone",
+     "start": 152,
+     "end": 162,
+     "score": 0.9993569254875183
+    },
+    {
+     "label": "private_phone",
+     "start": 163,
+     "end": 165,
+     "score": 0.9994451403617859
+    },
+    {
+     "label": "private_person",
+     "start": 179,
+     "end": 186,
+     "score": 0.9928542673587799
+    },
+    {
+     "label": "private_person",
+     "start": 231,
+     "end": 244,
+     "score": 0.9994858628825137
+    },
+    {
+     "label": "private_address",
+     "start": 256,
+     "end": 284,
+     "score": 0.9773545160013086
+    },
+    {
+     "label": "private_person",
+     "start": 297,
+     "end": 302,
+     "score": 0.990811288356781
+    },
+    {
+     "label": "private_date",
+     "start": 313,
+     "end": 322,
+     "score": 0.9997822311189439
+    },
+    {
+     "label": "private_phone",
+     "start": 370,
+     "end": 380,
+     "score": 0.9995964765548706
+    },
+    {
+     "label": "private_phone",
+     "start": 381,
+     "end": 383,
+     "score": 0.9998218417167664
+    },
+    {
+     "label": "private_person",
+     "start": 397,
+     "end": 403,
+     "score": 0.9636731147766113
+    },
+    {
+     "label": "private_person",
+     "start": 444,
+     "end": 450,
+     "score": 0.9980056881904602
+    },
+    {
+     "label": "private_person",
+     "start": 451,
+     "end": 457,
+     "score": 0.9972769618034363
+    },
+    {
+     "label": "private_address",
+     "start": 470,
+     "end": 499,
+     "score": 0.9989786893129349
+    },
+    {
+     "label": "private_date",
+     "start": 503,
+     "end": 511,
+     "score": 0.9992623627185822
+    },
+    {
+     "label": "private_person",
+     "start": 525,
+     "end": 538,
+     "score": 0.9978720337152481
+    }
+   ]
+  },
+  {
+   "start": 6045,
+   "end": 6173,
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 12,
+     "end": 25,
+     "score": 0.9998788565397263
+    },
+    {
+     "label": "private_phone",
+     "start": 91,
+     "end": 101,
+     "score": 0.9998019933700562
+    },
+    {
+     "label": "private_phone",
+     "start": 102,
+     "end": 104,
+     "score": 0.9998018145561218
+    }
+   ]
+  }
+ ]
+}

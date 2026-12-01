@@ -14,6 +14,7 @@
  */
 import { snapToWords } from "./base.ts";
 import type { Detector, Span } from "./base.ts";
+import { DEFAULT_WINDOW_OVERLAP_CHARS, planWindows } from "./windows.ts";
 
 export const DEFAULT_MODEL = "joelbarmettler/gheim-ch-560m";
 
@@ -42,7 +43,7 @@ export interface LocalDetectorOptions {
    * Quantization dtype: `"fp32" | "fp16" | "q8" | "q4" | "auto"`. Defaults
    * to `"auto"`, which picks based on the resolved backend: `"fp16"` when
    * WebGPU was selected (large but byte-equivalent to fp32 on the forensic
-   * probe), `"q8"` otherwise (~550 MB; safe everywhere, but degrades on
+   * probe), `"q8"` otherwise (~560 MB; safe everywhere, but degrades on
    * the `onnxruntime-web` WASM kernel on Swiss edge cases — see
    * eval/q8_quality_report.md). Set explicitly to opt out of this
    * trade-off.
@@ -57,6 +58,17 @@ export interface LocalDetectorOptions {
    * span you expect to detect; default 32 covers all realistic cases.
    */
   chunkOverlapTokens?: number;
+  /**
+   * Opt-in sentence-aligned character windows: when > 0, long inputs are cut
+   * into windows of at most this many characters, ending at sentence ends,
+   * before the token limit applies (600 is the size an external evaluation
+   * found to raise recall on entity-dense letters). `0`, the default, keeps
+   * the previous plan (token windows, or 1,500-character windows when the
+   * tokenizer gives no offsets).
+   */
+  windowChars?: number;
+  /** Overlap between consecutive character windows (default 150). */
+  windowOverlapChars?: number;
   /**
    * Forward-pass batch size used both for within-input chunk batching and
    * for `detectBatch` cross-input batching.
@@ -136,6 +148,8 @@ export class LocalDetector implements Detector {
   readonly aggregationStrategy: string;
   readonly chunkTokens: number;
   readonly chunkOverlapTokens: number;
+  readonly windowChars: number;
+  readonly windowOverlapChars: number;
   readonly batchSize: number;
   /** Backend that ended up being used after `load()` resolves. `null` until
    *  the model is loaded. Different from {@link device} only when
@@ -157,6 +171,8 @@ export class LocalDetector implements Detector {
     this.aggregationStrategy = opts.aggregationStrategy ?? "simple";
     this.chunkTokens = opts.chunkTokens ?? DEFAULT_CHUNK_TOKENS;
     this.chunkOverlapTokens = opts.chunkOverlapTokens ?? DEFAULT_OVERLAP_TOKENS;
+    this.windowChars = opts.windowChars ?? 0;
+    this.windowOverlapChars = opts.windowOverlapChars ?? DEFAULT_WINDOW_OVERLAP_CHARS;
     this.batchSize = opts.batchSize ?? DEFAULT_BATCH_SIZE;
     this._onProgress = opts.onProgress;
     if (this.chunkOverlapTokens >= this.chunkTokens) {
@@ -386,6 +402,21 @@ export class LocalDetector implements Detector {
     text: string,
     tokenizer: TokenizerCallable | undefined,
   ): Promise<Array<{ offset: number; text: string }>> {
+    if (this.windowChars > 0) {
+      // Sentence-aligned character windows first; a window that still
+      // exceeds the token limit (dense digits, emoji) is split by tokens.
+      const out: Array<{ offset: number; text: string }> = [];
+      for (const [ws, we] of planWindows(text, this.windowChars, this.windowOverlapChars)) {
+        const piece = text.slice(ws, we);
+        const sub = tokenizer
+          ? await chunkByTokens(piece, tokenizer, this.chunkTokens, this.chunkOverlapTokens)
+          : null;
+        for (const c of sub ?? [{ offset: 0, text: piece }]) {
+          out.push({ offset: ws + c.offset, text: c.text });
+        }
+      }
+      return out;
+    }
     if (tokenizer) {
       const tokenChunks = await chunkByTokens(
         text,

@@ -58,7 +58,9 @@ Authorization: Bearer <key>            # optional if GHEIM_API_KEYS is unset
 
 Inputs longer than the model's 512-token limit are split into overlapping windows
 (510 tokens, 32 overlap) and the spans merged, so PII anywhere in a long document is
-found. Spans that start or end inside a word are widened to the whole word, and
+found. `GHEIM_WINDOW_CHARS=600` switches to sentence-aligned windows of at most that many
+characters (150 overlap) before the token limit applies; see `LocalDetector.window_chars`
+in the Python SDK for when that helps. Spans that start or end inside a word are widened to the whole word, and
 touching fragments of one label are merged. The server returns what the model finds:
 for the regex layer (IBAN, AHV, phone, ...), your own patterns and repeated-name
 handling, wrap the client: `CompositeDetector(model=RemoteDetector(base_url=...))`.
@@ -100,6 +102,7 @@ const det = new RemoteDetector({ baseUrl: "http://your-host:8080", apiKey: "key_
 | `GHEIM_API_KEYS` | *(unset)* | comma-separated allowlist; unset = open mode |
 | `GHEIM_DEFAULT_MODEL` | `joelbarmettler/gheim-ch-560m` | model id used when the request body omits it |
 | `GHEIM_ALLOWED_MODELS` | *= `GHEIM_DEFAULT_MODEL`* | comma-separated model allowlist |
+| `GHEIM_WINDOW_CHARS` | `0` | opt-in sentence-aligned windows of at most this many characters; `0` = 510-token windows only |
 | `GHEIM_SKIP_WARMUP` | *(unset)* | if `1`, skip model preload on startup (useful in tests) |
 
 ## Run from source
