@@ -22,6 +22,10 @@ product pitch.
 docker run -p 8080:8080 ghcr.io/joelbarmettlerUZH/gheim-server:latest
 ```
 
+`latest` follows `main`. Each release is also tagged `X.Y.Z` and (from 0.1.3) `vX.Y.Z`,
+and its GitHub release notes list the image digest; pin
+`ghcr.io/joelbarmettleruzh/gheim-server@sha256:…` for a reference that can never move.
+
 With API-key auth:
 
 ```bash

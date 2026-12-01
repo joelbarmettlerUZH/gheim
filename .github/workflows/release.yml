@@ -221,6 +221,8 @@ jobs:
     needs: [tests, detect-server]
     if: needs.detect-server.outputs.is-new == 'true'
     runs-on: ubuntu-latest
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
     permissions:
       contents: read
       packages: write
@@ -252,10 +254,14 @@ jobs:
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
           images: ghcr.io/${{ github.repository_owner }}/gheim-server
+          # X.Y.Z and vX.Y.Z name the release; pin the digest from the release
+          # notes for a reference that can never move. `latest` follows main.
           tags: |
             type=raw,value=${{ needs.detect-server.outputs.version }}
+            type=raw,value=v${{ needs.detect-server.outputs.version }}
             type=raw,value=latest
-      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+      - id: push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: ./server
           file: ./server/Dockerfile
@@ -277,8 +283,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ needs.detect-server.outputs.version }}
+          DIGEST: ${{ needs.ghcr.outputs.digest }}
+          IMAGE: ghcr.io/${{ github.repository_owner }}/gheim-server
         run: |
-          gh release create "server-v${{ needs.detect-server.outputs.version }}" \
-            --title "gheim-server v${{ needs.detect-server.outputs.version }}" \
+          image="${IMAGE,,}"
+          notes="Image: \`${image}:${VERSION}\` (also \`v${VERSION}\`)
+          Digest: \`${DIGEST}\`
+
+          Pin the digest for a reference that never moves:
+          \`docker pull ${image}@${DIGEST}\`"
+          gh release create "server-v${VERSION}" \
+            --title "gheim-server v${VERSION}" \
+            --notes "$notes" \
             --generate-notes \
-            --target ${{ github.sha }}
+            --target "${{ github.sha }}"

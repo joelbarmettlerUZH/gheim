@@ -112,7 +112,9 @@ det = RemoteDetector(base_url="http://your-host:8080", api_key="your-key")
 ```
 
 Model weights are baked into the image, `HF_HUB_OFFLINE=1` at runtime;
-works in air-gapped environments. See the [server README](server/README.md).
+works in air-gapped environments. `latest` follows `main`; pin a release tag
+(`0.1.2`, and `v0.1.3` onwards) or the digest from its GitHub release notes.
+Images up to 0.1.1 served `openai/privacy-filter`, not `gheim-ch-560m`. See the [server README](server/README.md).
 
 ## The Swiss-tuned model
 
