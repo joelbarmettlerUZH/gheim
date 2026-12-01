@@ -42,6 +42,63 @@ export function codePointOffsets(text: string): (cp: number) => number {
   return (cp) => map[Math.max(0, Math.min(cp, map.length - 1))] ?? text.length;
 }
 
+/**
+ * Find `surface` (a decoded token group) in `text` at or after `from` and
+ * return its UTF-16 range, or null.
+ *
+ * transformers.js returns no character offsets for token classification, so
+ * the local detectors locate the decoded surface in the input. The decoded
+ * surface is NFKC-normalised by the XLM-R tokenizer and has whitespace runs
+ * collapsed, so a plain `indexOf` fails on decomposed accents (`e` + U+0301),
+ * ligatures, full-width forms, no-break spaces or double spaces, and the span
+ * was silently dropped, leaving the PII unmasked. This falls back to a search
+ * over an NFKC copy of the text that maps every match back to whole
+ * characters (base character plus its combining marks) of the original.
+ */
+export function locateSurface(
+  text: string,
+  surface: string,
+  from = 0,
+): { start: number; end: number } | null {
+  if (!surface) return null;
+  const direct = text.indexOf(surface, from);
+  if (direct !== -1) return { start: direct, end: direct + surface.length };
+
+  // Normalised copy, built per cluster so each normalised unit maps back to
+  // the original cluster it came from.
+  let norm = "";
+  const startOf: number[] = [];
+  const endOf: number[] = [];
+  const cluster = /\P{M}\p{M}*|\p{M}+/gsu;
+  let m: RegExpExecArray | null;
+  while ((m = cluster.exec(text)) !== null) {
+    const piece = m[0].normalize("NFKC");
+    for (let i = 0; i < piece.length; i++) {
+      startOf.push(m.index);
+      endOf.push(m.index + m[0].length);
+    }
+    norm += piece;
+  }
+  const pattern = surface
+    .normalize("NFKC")
+    .trim()
+    .split(/\s+/)
+    .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("\\s+");
+  if (!pattern) return null;
+  const re = new RegExp(pattern, "gu");
+  // First normalised unit whose cluster starts at or after `from`.
+  let i0 = 0;
+  while (i0 < startOf.length && startOf[i0]! < from) i0++;
+  re.lastIndex = i0;
+  const hit = re.exec(norm);
+  if (!hit || hit[0].length === 0) return null;
+  const start = startOf[hit.index];
+  const end = endOf[hit.index + hit[0].length - 1];
+  if (start === undefined || end === undefined) return null;
+  return { start, end };
+}
+
 export interface Span {
   /** e.g. "private_person", "private_email" */
   label: string;

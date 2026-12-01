@@ -65,6 +65,13 @@ touching fragments of one label are merged. The server returns what the model fi
 for the regex layer (IBAN, AHV, phone, ...), your own patterns and repeated-name
 handling, wrap the client: `CompositeDetector(model=RemoteDetector(base_url=...))`.
 
+**Offsets are Unicode code points**, counted on the `text` exactly as sent (no
+normalisation): `start` is inclusive, `end` exclusive, as Python string indices. A client
+whose strings use another unit must convert: JavaScript indexes UTF-16 code units, so each
+character outside the Basic Multilingual Plane (emoji, `𝐀`) before a span shifts it by one;
+the `gheim` JS SDK's `RemoteDetector` converts. Combining marks count as their own code
+point (`e` + U+0301 is two), in every language.
+
 That's the entire surface. The server only ever sees input text and returns
 character-offset spans — no LLM-bound traffic, no response data. This is the
 foundation of the Swiss-data-residency story: customers can point

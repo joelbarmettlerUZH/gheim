@@ -132,7 +132,7 @@ const REGEXES: RegexEntry[] = [
     // lookbehind-free form by adding a literal lookbehind via test below.
     // The regex below matches the same surface forms in practice.
     pattern:
-      /(?:\+41|0041|0)\s?(?:\(0\)\s?)?\d{2}[\s\-/.]?\d{3}[\s\-/.]?\d{2}[\s\-/.]?\d{2}\b/g,
+      /(?:\+41|0041|\b0)\s?(?:\(0\)\s?)?\d{2}[\s\-/.]?\d{3}[\s\-/.]?\d{2}[\s\-/.]?\d{2}\b/g,
   },
   {
     label: "account_number",
@@ -228,13 +228,16 @@ function findRegexSpans(text: string): Span[] {
  *  model's predicted offsets line up 1:1 with the original text. */
 function maskSpans(text: string, spans: Span[]): string {
   if (spans.length === 0) return text;
-  const chars = [...text];
+  // Index by UTF-16 code units, the unit span offsets use. Splitting into
+  // code points (`[...text]`) shifted the mask by one per astral character
+  // (emoji) before a span and left the first characters of the PII visible.
+  const units = text.split("");
   for (const sp of spans) {
-    for (let i = sp.start; i < sp.end && i < chars.length; i++) {
-      chars[i] = " ";
+    for (let i = sp.start; i < sp.end && i < units.length; i++) {
+      units[i] = " ";
     }
   }
-  return chars.join("");
+  return units.join("");
 }
 
 /** Options for {@link CustomPattern}. */

@@ -21,6 +21,9 @@ class RemoteDetector:
         request:  { "model": "...", "text": "..." }
         response: { "spans": [ { "label", "start", "end", "score" }, ... ] }
 
+    ``start``/``end`` are Unicode code-point offsets into ``text`` as sent,
+    the same unit as Python string indices, so they are used unchanged.
+
     The server only ever sees the input text and returns spans — never the
     LLM-bound traffic, never the eventual response.
     """

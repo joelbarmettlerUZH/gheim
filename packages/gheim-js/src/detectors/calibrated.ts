@@ -26,7 +26,7 @@
  * `defaultDetector()` returns this with oBias=0.5, so users get the
  * better behavior automatically.
  */
-import { snapToWords } from "./base.ts";
+import { locateSurface, snapToWords } from "./base.ts";
 import type { Detector, Span } from "./base.ts";
 import { DEFAULT_WINDOW_OVERLAP_CHARS, planWindows } from "./windows.ts";
 import type { LocalDetectorLoadEvent } from "./local.ts";
@@ -308,10 +308,10 @@ export class CalibratedDetector implements Detector {
       const cat = groupCat;
       groupCat = null;
       if (!surface) return;
-      const idx = text.indexOf(surface, cursor);
-      if (idx === -1) return;
-      let s = idx;
-      let e = idx + surface.length;
+      const found = locateSurface(text, surface, cursor);
+      if (!found) return;
+      let s = found.start;
+      let e = found.end;
       cursor = e;
       if (this.trimWhitespace) [s, e] = trimSpan(text, s, e);
       if (s >= e) return;

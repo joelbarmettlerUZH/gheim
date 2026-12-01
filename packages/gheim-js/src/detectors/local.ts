@@ -12,7 +12,7 @@
  * be silently truncated by the underlying pipeline. Multiple inputs and
  * within-input chunks are batched together for one forward pass.
  */
-import { snapToWords } from "./base.ts";
+import { locateSurface, snapToWords } from "./base.ts";
 import type { Detector, Span } from "./base.ts";
 import { DEFAULT_WINDOW_OVERLAP_CHARS, planWindows } from "./windows.ts";
 
@@ -370,12 +370,10 @@ export class LocalDetector implements Detector {
           // entities; recover by searching the chunk text. Cursor is
           // chunk-local so repeated surface forms inside the same chunk
           // are still ordered left-to-right.
-          const surface = normalizeWord(item.word ?? "");
-          if (!surface) continue;
-          const idx = chunkText.indexOf(surface, cursor);
-          if (idx === -1) continue;
-          localStart = idx;
-          localEnd = idx + surface.length;
+          const found = locateSurface(chunkText, normalizeWord(item.word ?? ""), cursor);
+          if (!found) continue;
+          localStart = found.start;
+          localEnd = found.end;
           cursor = localEnd;
         } else {
           localStart = item.start;

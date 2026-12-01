@@ -174,6 +174,117 @@
    ]
   },
   {
+   "name": "astral_before_name",
+   "note": "finding 2: offsets are code points; an emoji before a name must not shift the mask",
+   "text": "Hallo 😀 ich bin Anna Muster, Tel. 079 123 45 67.",
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 16,
+     "end": 27
+    },
+    {
+     "label": "private_phone",
+     "start": 34,
+     "end": 44
+    },
+    {
+     "label": "private_phone",
+     "start": 45,
+     "end": 47
+    }
+   ],
+   "redacted": "Hallo 😀 ich bin <PERSON_1>, Tel. <PHONE_1>.",
+   "mapping": {
+    "<PERSON_1>": "Anna Muster",
+    "<PHONE_1>": "079 123 45 67"
+   },
+   "merged": [
+    {
+     "label": "private_person",
+     "text": "Anna Muster"
+    },
+    {
+     "label": "private_phone",
+     "text": "079 123 45 67"
+    }
+   ]
+  },
+  {
+   "name": "combining_marks",
+   "note": "finding 2: a decomposed accent (e + U+0301) counts as two code points",
+   "text": "Zélie Dupont habite Rue du Lac 4.",
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 0,
+     "end": 13
+    },
+    {
+     "label": "private_address",
+     "start": 21,
+     "end": 33
+    }
+   ],
+   "redacted": "<PERSON_1> habite <ADDRESS_1>.",
+   "mapping": {
+    "<PERSON_1>": "Zélie Dupont",
+    "<ADDRESS_1>": "Rue du Lac 4"
+   },
+   "merged": [
+    {
+     "label": "private_person",
+     "text": "Zélie Dupont"
+    },
+    {
+     "label": "private_address",
+     "text": "Rue du Lac 4"
+    }
+   ]
+  },
+  {
+   "name": "mixed_scripts_astral",
+   "note": "finding 2: Cyrillic and several astral characters",
+   "text": "𝐀 Иван Петров 📞 079 123 45 67 ✉ ivan@example.ch",
+   "spans": [
+    {
+     "label": "private_person",
+     "start": 2,
+     "end": 13
+    },
+    {
+     "label": "private_phone",
+     "start": 16,
+     "end": 29
+    },
+    {
+     "label": "private_email",
+     "start": 32,
+     "end": 47
+    }
+   ],
+   "redacted": "𝐀 <PERSON_1> 📞 <PHONE_1> ✉ <EMAIL_1>",
+   "mapping": {
+    "<PERSON_1>": "Иван Петров",
+    "<PHONE_1>": "079 123 45 67",
+    "<EMAIL_1>": "ivan@example.ch"
+   },
+   "merged": [
+    {
+     "label": "private_person",
+     "text": "Иван Петров"
+    },
+    {
+     "label": "private_phone",
+     "text": "079 123 45 67"
+    },
+    {
+     "label": "private_email",
+     "text": "ivan@example.ch"
+    }
+   ]
+  },
+  {
    "name": "split_phone_hyphen",
    "note": "finding 3: pieces joined by a hyphen merge",
    "text": "Nummer 079-123-45-67 bitte.",

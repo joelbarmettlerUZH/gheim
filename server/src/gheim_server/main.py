@@ -19,6 +19,9 @@ class DetectRequest(BaseModel):
 
 
 class DetectedSpan(BaseModel):
+    """A detected span. ``start`` (inclusive) and ``end`` (exclusive) are Unicode
+    code-point offsets into the request text, as Python string indices."""
+
     label: str
     start: int
     end: int
