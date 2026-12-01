@@ -2,8 +2,8 @@
 and same-label spans that overlap or touch are merged."""
 from __future__ import annotations
 
+from gheim.detectors._tokcls import decode_logits
 from gheim.detectors.base import Span, snap_to_words
-from gheim.detectors.calibrated import CalibratedDetector
 
 
 def _span(text: str, part: str, label: str = "private_address", score: float = 1.0, nth: int = 0) -> Span:
@@ -78,5 +78,6 @@ def test_empty_input_and_untouched_spans() -> None:
 
 
 def test_a_whitespace_only_span_is_dropped_not_a_crash() -> None:
-    det = CalibratedDetector()
-    assert det._make_span("a   b", 1, 4, "private_person", 0, [0.9, 0.9, 0.9]) is None
+    # One token covering only whitespace, tagged as a person.
+    logits = [[0.0, 5.0]]
+    assert decode_logits("a   b", logits, [(1, 4)], {0: "O", 1: "S-private_person"}) == []
