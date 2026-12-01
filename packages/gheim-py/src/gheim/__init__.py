@@ -3,7 +3,8 @@
 Public API:
 
 - ``Session`` — per-request state (sentinel mapping)
-- ``LocalDetector`` / ``RemoteDetector`` — pluggable PII detection backends
+- ``LocalDetector`` / ``RemoteDetector`` / ``LlamaCppDetector`` — pluggable PII
+  detection backends
 - ``anonymize`` / ``deanonymize`` — message-level helpers
 - ``anonymize_text`` / ``deanonymize_text`` — string-level helpers
 - ``deanonymize_stream`` — wrap a chunk iterator
@@ -16,6 +17,7 @@ from .detectors import (
     CompositeDetector,
     CustomPattern,
     Detector,
+    LlamaCppDetector,
     LocalDetector,
     RemoteDetector,
     Span,
@@ -38,6 +40,7 @@ __all__ = [
     "CompositeDetector",
     "CustomPattern",
     "Detector",
+    "LlamaCppDetector",
     "LocalDetector",
     "MergedSpan",
     "RemoteDetector",

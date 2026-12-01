@@ -29,6 +29,11 @@ local = [
     "torch>=2.2",
     "transformers>=4.45",
 ]
+llamacpp = [
+    "numpy>=1.24",
+    "tokenizers>=0.19",
+    "huggingface_hub>=0.23",
+]
 openai = [
     "openai>=1.50",
 ]
