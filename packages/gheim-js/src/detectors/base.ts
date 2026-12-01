@@ -17,6 +17,31 @@ export function trimSpan(
   return { start, end };
 }
 
+/**
+ * Build a converter from Unicode code-point offsets to UTF-16 code-unit
+ * offsets for `text`.
+ *
+ * The gheim-server wire protocol counts characters in code points (Python
+ * string indices). JavaScript strings index UTF-16 code units, so every
+ * character outside the Basic Multilingual Plane (emoji, mathematical
+ * letters, some CJK) before a span shifts it by one unit per character.
+ * Combining marks and other BMP characters are one unit in both. Offsets past
+ * the end clamp to `text.length`.
+ */
+export function codePointOffsets(text: string): (cp: number) => number {
+  if (!/[\uD800-\uDFFF]/.test(text)) {
+    return (cp) => Math.max(0, Math.min(cp, text.length));
+  }
+  const map: number[] = [];
+  let unit = 0;
+  for (const ch of text) {
+    map.push(unit);
+    unit += ch.length;
+  }
+  map.push(unit);
+  return (cp) => map[Math.max(0, Math.min(cp, map.length - 1))] ?? text.length;
+}
+
 export interface Span {
   /** e.g. "private_person", "private_email" */
   label: string;

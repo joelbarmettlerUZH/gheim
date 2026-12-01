@@ -1,0 +1,36 @@
+{
+ "_comment": "Recorded from gheim-server 0.1.2 (joelbarmettler/gheim-ch-560m) on 2026-12-01: one made-up name and phone repeated across twelve paragraphs (11 name and 8 phone occurrences, 1,232 characters). The server returned 5 spans; the SDK session must mask all 19 occurrences with one PERSON and one PHONE placeholder.",
+ "text": "Liebe Gemeinde, hier schreibt Simone Gerber wegen der Abfallmarken.\n\nFalls Rückfragen bestehen: simone gerber, Tel. 079 456 78 12.\n\nIch (Simone Gerber) bin tagsüber unter 079 456 78 12 erreichbar.\n\nBitte notieren Sie: SIMONE GERBER, Mobile 079 456 78 12.\n\nDie Rechnung lautet auf Simone Gerber.\n\nRückruf bitte an 079 456 78 12, nicht an das Festnetz.\n\nMit freundlichen Grüssen, Simone Gerber\n\nPS: Simone Gerber ist auch für meinen Vater zuständig, 079 456 78 12.\n\nNochmals: Simone Gerber, 079 456 78 12.\n\nUnterschrift: Simone Gerber\n\nTelefon 079 456 78 12 (Simone Gerber).\n\nDanke! Simone Gerber, 079 456 78 12 Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke. Danke.",
+ "spans": [
+  {
+   "label": "private_person",
+   "start": 30,
+   "end": 43,
+   "score": 0.9991340009789718
+  },
+  {
+   "label": "private_person",
+   "start": 96,
+   "end": 109,
+   "score": 0.7878206403631913
+  },
+  {
+   "label": "private_phone",
+   "start": 116,
+   "end": 126,
+   "score": 0.9994861483573914
+  },
+  {
+   "label": "private_phone",
+   "start": 127,
+   "end": 130,
+   "score": 0.9995079040527344
+  },
+  {
+   "label": "private_person",
+   "start": 218,
+   "end": 224,
+   "score": 0.5388855934143066
+  }
+ ]
+}
